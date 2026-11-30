@@ -133,69 +133,6 @@ const server = http.createServer(async (req, res) => {
       return res.end(html);
     }
 
-    // 2.5 Test QR sheet (10 codes DLK-001 .. DLK-010)
-    if (req.method === 'GET' && pathname === '/test-qr') {
-      const lanIp = getLanIp();
-      const hostHeader = req.headers.host || `localhost:${PORT}`;
-      const proto = req.headers['x-forwarded-proto'] || (hostHeader.includes('trycloudflare.com') || hostHeader.includes('onrender.com') ? 'https' : 'http');
-      const scanBase = hostHeader.startsWith('localhost') || hostHeader.startsWith('127.0.0.1')
-        ? `http://${lanIp}:${PORT}/q`
-        : `${proto}://${hostHeader}/q`;
-
-      const codes = Array.from({ length: 10 }, (_, i) => `DLK-${String(i + 1).padStart(3, '0')}`);
-      const cards = await Promise.all(codes.map(async (code) => {
-        const targetUrl = `${scanBase}/${code}`;
-        const svg = await QRCode.toString(targetUrl, {
-          type: 'svg',
-          errorCorrectionLevel: 'Q',
-          margin: 4,
-          color: { dark: '#000000', light: '#FFFFFF' }
-        });
-        return `
-          <div class="qr-card">
-            <div class="qr-box">${svg}</div>
-            <div class="qr-caption">Quét mã để xem hướng dẫn đăng ký</div>
-            <div class="qr-code">${code}</div>
-            <a class="qr-link" href="/q/${code}" target="_blank">Mở thử trên máy</a>
-          </div>`;
-      }));
-
-      const html = `<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bộ 10 mã QR Test (DLK-001 → DLK-010)</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; background: #f8fafc; margin: 0; padding: 20px; color: #0f172a; }
-    .top { max-width: 1200px; margin: 0 auto 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-    .top h1 { margin: 0; font-size: 18px; }
-    .note { font-size: 13px; color: #475569; margin-top: 4px; }
-    .btn { display: inline-block; padding: 8px 14px; background: #991b1b; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 13px; }
-    .grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
-    .qr-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; text-align: center; }
-    .qr-box svg { width: 100%; height: auto; display: block; }
-    .qr-caption { font-size: 11px; font-weight: 600; color: #334155; margin-top: 6px; }
-    .qr-code { font-family: Consolas, monospace; font-size: 18px; font-weight: 700; color: #991b1b; margin: 4px 0 8px; }
-    .qr-link { font-size: 12px; color: #2563eb; text-decoration: none; }
-    .qr-link:hover { text-decoration: underline; }
-  </style>
-</head>
-<body>
-  <div class="top">
-    <div>
-      <h1>Bộ 10 mã QR Test quét trực tiếp (EC=Q, Quiet Zone=4 module)</h1>
-      <div class="note">URL trong QR: <code>${scanBase}/DLK-001..010</code></div>
-    </div>
-    <a class="btn" href="/admin" target="_blank">Mở trang Admin xem số liệu nhảy</a>
-  </div>
-  <div class="grid">${cards.join('')}</div>
-</body>
-</html>`;
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end(html);
-    }
-
     // 3. Stats API
     if (req.method === 'GET' && pathname === '/api/stats') {
       const [signs, config] = await Promise.all([db.getAllSigns(), db.getConfig()]);
