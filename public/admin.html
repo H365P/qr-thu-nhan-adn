@@ -210,7 +210,7 @@
 </head>
 <body>
   <header class="topbar">
-    <h1>Hệ thống Quản lý 680 Biển QR &amp; Đếm Lượt Quét</h1>
+    <h1>Hệ thống Quản lý Biển QR &amp; Đếm Lượt Quét <span id="storage-badge" class="pill pill-warn" style="margin-left:8px;vertical-align:middle;">...</span></h1>
     <div class="topbar-actions">
       <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;">
         <input type="checkbox" id="auto-refresh" checked /> Tự động cập nhật (3s)
@@ -242,7 +242,8 @@
     </section>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="signs">Danh sách biển &amp; Vị trí (680)</button>
+      <button class="tab-btn active" data-tab="signs">Danh sách biển &amp; Vị trí</button>
+      <button class="tab-btn" data-tab="batch">Thêm đợt biển mới</button>
       <button class="tab-btn" data-tab="config">Cấu hình nội dung hướng dẫn (Dynamic QR)</button>
     </div>
 
@@ -283,6 +284,31 @@
           <button class="btn" id="next-btn">Trang sau</button>
         </div>
       </div>
+    </section>
+
+    <section id="tab-batch" class="panel" style="display:none;">
+      <form class="form-grid" id="batch-form">
+        <div class="field">
+          <label>Mã tỉnh (VD: DLK, TNG, THO, BNH, LDG, HNO...)</label>
+          <input type="text" id="b-code" placeholder="VD: DLK" required />
+        </div>
+        <div class="field">
+          <label>Tên tỉnh / đơn vị</label>
+          <input type="text" id="b-name" placeholder="VD: Đắk Lắk" required />
+        </div>
+        <div class="field">
+          <label>Số bắt đầu (VD: nếu Đắk Lắk đã có 001–030 thì nhập 31)</label>
+          <input type="number" id="b-start" value="1" min="1" required />
+        </div>
+        <div class="field">
+          <label>Số lượng biển cần thêm</label>
+          <input type="number" id="b-count" value="10" min="1" max="1000" required />
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary">Thêm vào Database (Không mất lượt đo cũ)</button>
+          <span id="b-msg" style="margin-left:10px; color:#15803d; font-weight:600;"></span>
+        </div>
+      </form>
     </section>
 
     <section id="tab-config" class="panel" style="display:none;">
@@ -371,6 +397,7 @@
         btn.classList.add('active');
         const tab = btn.dataset.tab;
         document.getElementById('tab-signs').style.display = tab === 'signs' ? 'block' : 'none';
+        document.getElementById('tab-batch').style.display = tab === 'batch' ? 'block' : 'none';
         document.getElementById('tab-config').style.display = tab === 'config' ? 'block' : 'none';
       });
     });
@@ -384,6 +411,12 @@
       document.getElementById('st-scans').textContent = data.summary.totalScans;
       document.getElementById('st-located').textContent = data.summary.located;
       document.getElementById('st-installed').textContent = data.summary.installed;
+
+      const badge = document.getElementById('storage-badge');
+      if (badge && data.summary.storageMode) {
+        badge.textContent = data.summary.storageMode;
+        badge.className = 'pill ' + (data.summary.storageMode.includes('PostgreSQL') ? 'pill-ok' : 'pill-warn');
+      }
 
       const provSel = document.getElementById('q-province');
       const curProv = provSel.value;
@@ -492,6 +525,25 @@
       });
       closeModal();
       await loadData();
+    });
+
+    document.getElementById('batch-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/signs/batch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          provinceCode: document.getElementById('b-code').value.trim(),
+          provinceName: document.getElementById('b-name').value.trim(),
+          startNumber: Number(document.getElementById('b-start').value),
+          count: Number(document.getElementById('b-count').value)
+        })
+      });
+      const out = await res.json();
+      const msg = document.getElementById('b-msg');
+      msg.textContent = out.ok ? `Đã thêm ${out.added} mã biển mới!` : (out.error || 'Có lỗi');
+      await loadData();
+      setTimeout(() => { msg.textContent = ''; }, 3500);
     });
 
     document.getElementById('config-form').addEventListener('submit', async (e) => {
