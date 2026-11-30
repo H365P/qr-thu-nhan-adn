@@ -78,8 +78,8 @@ async function init() {
     );
   `);
 
-  // Clean up old 3-letter test prefixes if switching to 2-letter codes
-  await pool.query(`DELETE FROM signs WHERE province_code IN ('DLK', 'TNG', 'THO', 'BNH', 'LDG')`);
+  // Clean up old 3-letter test prefixes (except DLK) and temporary DL prefix
+  await pool.query(`DELETE FROM signs WHERE province_code IN ('DL', 'TNG', 'THO', 'BNH', 'LDG')`);
 
   // Seed initial signs from data/signs.json without overwriting existing DB records
   const seedSigns = readJson(SIGNS_PATH, []);
