@@ -1,12 +1,11 @@
 {
-  "_comment": "DLK (Đắk Lắk) giữ nguyên 30 biển theo mẫu mục 3.8; các tỉnh còn lại viết tắt chữ cái đầu: TN 5, TH 100, BN 63, LD 10.",
+  "_comment": "Các tỉnh đã chốt số lượng đợt 1 (tổng 208 biển): DLK 30, TN 5, TH 100, BN 63, LD 10.",
   "baseUrl": "https://qr-thu-nhan-adn.onrender.com/q",
   "allocations": [
     { "code": "DLK", "name": "Đắk Lắk", "count": 30 },
     { "code": "TN", "name": "Thái Nguyên", "count": 5 },
     { "code": "TH", "name": "Thanh Hóa", "count": 100 },
     { "code": "BN", "name": "Bắc Ninh", "count": 63 },
-    { "code": "LD", "name": "Lâm Đồng", "count": 10 },
-    { "code": "CHUA_CHOT", "name": "Chưa phân bổ tỉnh (dự phòng)", "count": 472 }
+    { "code": "LD", "name": "Lâm Đồng", "count": 10 }
   ]
 }

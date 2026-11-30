@@ -78,6 +78,9 @@ async function init() {
     );
   `);
 
+  // Remove unallocated placeholder rows if present
+  await pool.query(`DELETE FROM signs WHERE province_code = 'CHUA_CHOT'`);
+
   // Seed initial signs from data/signs.json without overwriting existing DB records
   const seedSigns = readJson(SIGNS_PATH, []);
   if (seedSigns.length > 0) {
