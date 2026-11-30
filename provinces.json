@@ -1,0 +1,15 @@
+{
+  "_comment": "Cập nhật số lượng biển theo từng mã tỉnh (tổng = 680) khi chị Hương gửi danh sách phân bổ chính thức, sau đó chạy lại: npm run generate",
+  "baseUrl": "https://adn-lietsi.example.vn/q",
+  "allocations": [
+    { "code": "DLK", "name": "Đắk Lắk", "count": 20 },
+    { "code": "HNO", "name": "Hà Nội", "count": 40 },
+    { "code": "HCM", "name": "TP. Hồ Chí Minh", "count": 40 },
+    { "code": "DNA", "name": "Đà Nẵng", "count": 20 },
+    { "code": "HPG", "name": "Hải Phòng", "count": 20 },
+    { "code": "THO", "name": "Thanh Hóa", "count": 30 },
+    { "code": "NAN", "name": "Nghệ An", "count": 30 },
+    { "code": "QTR", "name": "Quảng Trị", "count": 30 },
+    { "code": "CHUA_CHOT", "name": "Chưa phân bổ tỉnh (dự phòng)", "count": 450 }
+  ]
+}

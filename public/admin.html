@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản trị QR &amp; Thống kê lượt quét (680 biển)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #991b1b;
+      --primary-hover: #7f1d1d;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .topbar {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .topbar-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .stat-val {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    input[type="text"], input[type="url"], select, textarea {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .filters input[type="text"] { min-width: 240px; flex: 1; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      font-size: 12px;
+      color: var(--muted);
+      background: #f8fafc;
+      font-weight: 600;
+    }
+    .code {
+      font-family: Consolas, monospace;
+      font-weight: 700;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pill-ok { background: var(--ok-bg); color: var(--ok); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); }
+    .form-grid {
+      display: grid;
+      gap: 14px;
+      max-width: 720px;
+    }
+    .field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+    .field input, .field textarea { width: 100%; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal {
+      background: #ffffff;
+      border-radius: 10px;
+      max-width: 480px;
+      width: 100%;
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+    .modal h3 { margin: 0 0 14px; font-size: 16px; }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Hệ thống Quản lý 680 Biển QR &amp; Đếm Lượt Quét</h1>
+    <div class="topbar-actions">
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;">
+        <input type="checkbox" id="auto-refresh" checked /> Tự động cập nhật (3s)
+      </label>
+      <a class="btn" href="/test-qr" target="_blank">Mở 10 mã QR Test</a>
+      <a class="btn" href="/api/export.csv">Xuất Excel (CSV) nghiệm thu</a>
+      <button class="btn btn-primary" onclick="loadData()">Làm mới dữ liệu</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Tổng số mã biển</div>
+        <div class="stat-val" id="st-total">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Tổng lượt quét</div>
+        <div class="stat-val" id="st-scans">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Đã cập nhật vị trí</div>
+        <div class="stat-val" id="st-located">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Đã lắp đặt</div>
+        <div class="stat-val" id="st-installed">0</div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="signs">Danh sách biển &amp; Vị trí (680)</button>
+      <button class="tab-btn" data-tab="config">Cấu hình nội dung hướng dẫn (Dynamic QR)</button>
+    </div>
+
+    <section id="tab-signs" class="panel">
+      <div class="filters">
+        <input type="text" id="q-search" placeholder="Tìm theo mã biển (VD: DLK-001) hoặc địa điểm..." />
+        <select id="q-province">
+          <option value="">Tất cả tỉnh / nhóm</option>
+        </select>
+        <select id="q-status">
+          <option value="">Tất cả trạng thái</option>
+          <option value="Chưa lắp đặt">Chưa lắp đặt</option>
+          <option value="Đã lắp đặt">Đã lắp đặt</option>
+        </select>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã biển</th>
+              <th>Tỉnh / Nhóm</th>
+              <th>Địa điểm lắp đặt</th>
+              <th>Tọa độ GPS</th>
+              <th>Trạng thái</th>
+              <th>Lượt quét</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="signs-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <span id="page-info"></span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" id="prev-btn">Trang trước</button>
+          <button class="btn" id="next-btn">Trang sau</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-config" class="panel" style="display:none;">
+      <form class="form-grid" id="config-form">
+        <div class="field">
+          <label>Tiêu đề trang hướng dẫn</label>
+          <input type="text" id="cfg-title" required />
+        </div>
+        <div class="field">
+          <label>Mô tả ngắn</label>
+          <input type="text" id="cfg-subtitle" />
+        </div>
+        <div class="field">
+          <label>Link ảnh hướng dẫn (URL)</label>
+          <input type="url" id="cfg-img" placeholder="https://..." />
+        </div>
+        <div class="field">
+          <label>Link video / clip hướng dẫn (URL .mp4)</label>
+          <input type="url" id="cfg-vid" placeholder="https://..." />
+        </div>
+        <div class="field">
+          <label>Deep link mở thẳng app VNeID</label>
+          <input type="text" id="cfg-deep" placeholder="vneid://" />
+        </div>
+        <div class="field">
+          <label>Link Google Play (Android)</label>
+          <input type="url" id="cfg-android" />
+        </div>
+        <div class="field">
+          <label>Link App Store (iOS)</label>
+          <input type="url" id="cfg-ios" />
+        </div>
+        <div class="field">
+          <label>Số tổng đài hỗ trợ</label>
+          <input type="text" id="cfg-hotline" />
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary">Lưu cấu hình (Áp dụng ngay cho cả 680 QR)</button>
+          <span id="cfg-msg" style="margin-left:10px; color:#15803d; font-weight:600;"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="edit-modal">
+    <div class="modal">
+      <h3>Cập nhật vị trí biển <span class="code" id="m-code"></span></h3>
+      <form id="edit-form" class="form-grid">
+        <div class="field">
+          <label>Địa điểm lắp đặt cụ thể</label>
+          <input type="text" id="m-address" placeholder="VD: Ngã tư Phan Chu Trinh, TP. Buôn Ma Thuột" />
+        </div>
+        <div class="field">
+          <label>Tọa độ GPS</label>
+          <input type="text" id="m-gps" placeholder="VD: 12.6667, 108.0383" />
+        </div>
+        <div class="field">
+          <label>Trạng thái</label>
+          <select id="m-status">
+            <option value="Chưa lắp đặt">Chưa lắp đặt</option>
+            <option value="Đã lắp đặt">Đã lắp đặt</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Ghi chú nghiệm thu</label>
+          <textarea id="m-note" rows="2"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn" onclick="closeModal()">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu vị trí</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let allSigns = [];
+    let filtered = [];
+    let page = 1;
+    const PAGE_SIZE = 50;
+    let editingCode = null;
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        document.getElementById('tab-signs').style.display = tab === 'signs' ? 'block' : 'none';
+        document.getElementById('tab-config').style.display = tab === 'config' ? 'block' : 'none';
+      });
+    });
+
+    async function loadData() {
+      const res = await fetch('/api/stats');
+      const data = await res.json();
+      allSigns = data.signs || [];
+
+      document.getElementById('st-total').textContent = data.summary.total;
+      document.getElementById('st-scans').textContent = data.summary.totalScans;
+      document.getElementById('st-located').textContent = data.summary.located;
+      document.getElementById('st-installed').textContent = data.summary.installed;
+
+      const provSel = document.getElementById('q-province');
+      const curProv = provSel.value;
+      const provMap = new Map();
+      allSigns.forEach(s => provMap.set(s.provinceCode, s.provinceName));
+      provSel.innerHTML = '<option value="">Tất cả tỉnh / nhóm</option>';
+      for (const [code, name] of provMap.entries()) {
+        const opt = document.createElement('option');
+        opt.value = code;
+        opt.textContent = `${code} - ${name}`;
+        provSel.appendChild(opt);
+      }
+      provSel.value = curProv;
+
+      const cfg = data.config || {};
+      document.getElementById('cfg-title').value = cfg.title || '';
+      document.getElementById('cfg-subtitle').value = cfg.subtitle || '';
+      document.getElementById('cfg-img').value = cfg.guideImageUrl || '';
+      document.getElementById('cfg-vid').value = cfg.guideVideoUrl || '';
+      document.getElementById('cfg-deep').value = cfg.vneidDeepLink || '';
+      document.getElementById('cfg-android').value = cfg.vneidAndroidUrl || '';
+      document.getElementById('cfg-ios').value = cfg.vneidIosUrl || '';
+      document.getElementById('cfg-hotline').value = cfg.hotline || '';
+
+      applyFilter();
+    }
+
+    function applyFilter() {
+      const q = document.getElementById('q-search').value.trim().toLowerCase();
+      const prov = document.getElementById('q-province').value;
+      const status = document.getElementById('q-status').value;
+
+      filtered = allSigns.filter(s => {
+        if (prov && s.provinceCode !== prov) return false;
+        if (status && s.status !== status) return false;
+        if (q) {
+          const hay = `${s.code} ${s.provinceName} ${s.address}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      page = 1;
+      renderTable();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('signs-tbody');
+      tbody.innerHTML = '';
+      const start = (page - 1) * PAGE_SIZE;
+      const slice = filtered.slice(start, start + PAGE_SIZE);
+
+      slice.forEach(s => {
+        const tr = document.createElement('tr');
+        const pillClass = s.status === 'Đã lắp đặt' ? 'pill-ok' : 'pill-warn';
+        tr.innerHTML = `
+          <td class="code">${s.code}</td>
+          <td>${s.provinceName}</td>
+          <td>${s.address || '<span style="color:#94a3b8">Chưa gán vị trí</span>'}</td>
+          <td>${s.gps || '-'}</td>
+          <td><span class="pill ${pillClass}">${s.status}</span></td>
+          <td><strong>${s.scans}</strong></td>
+          <td style="white-space:nowrap;">
+            <button class="btn" onclick="openModal('${s.code}')">Gán vị trí</button>
+            <a class="btn" href="/q/${s.code}" target="_blank">Test quét</a>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      document.getElementById('page-info').textContent =
+        `Hiển thị ${slice.length} / ${filtered.length} biển (Trang ${page}/${totalPages})`;
+      document.getElementById('prev-btn').disabled = page <= 1;
+      document.getElementById('next-btn').disabled = page >= totalPages;
+    }
+
+    function openModal(code) {
+      const s = allSigns.find(x => x.code === code);
+      if (!s) return;
+      editingCode = code;
+      document.getElementById('m-code').textContent = code;
+      document.getElementById('m-address').value = s.address || '';
+      document.getElementById('m-gps').value = s.gps || '';
+      document.getElementById('m-status').value = s.status || 'Chưa lắp đặt';
+      document.getElementById('m-note').value = s.note || '';
+      document.getElementById('edit-modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('edit-modal').style.display = 'none';
+      editingCode = null;
+    }
+
+    document.getElementById('edit-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!editingCode) return;
+      await fetch(`/api/signs/${encodeURIComponent(editingCode)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          address: document.getElementById('m-address').value.trim(),
+          gps: document.getElementById('m-gps').value.trim(),
+          status: document.getElementById('m-status').value,
+          note: document.getElementById('m-note').value.trim()
+        })
+      });
+      closeModal();
+      await loadData();
+    });
+
+    document.getElementById('config-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await fetch('/api/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: document.getElementById('cfg-title').value.trim(),
+          subtitle: document.getElementById('cfg-subtitle').value.trim(),
+          guideImageUrl: document.getElementById('cfg-img').value.trim(),
+          guideVideoUrl: document.getElementById('cfg-vid').value.trim(),
+          vneidDeepLink: document.getElementById('cfg-deep').value.trim(),
+          vneidAndroidUrl: document.getElementById('cfg-android').value.trim(),
+          vneidIosUrl: document.getElementById('cfg-ios').value.trim(),
+          hotline: document.getElementById('cfg-hotline').value.trim()
+        })
+      });
+      const msg = document.getElementById('cfg-msg');
+      msg.textContent = 'Đã lưu!';
+      setTimeout(() => { msg.textContent = ''; }, 2500);
+    });
+
+    document.getElementById('q-search').addEventListener('input', applyFilter);
+    document.getElementById('q-province').addEventListener('change', applyFilter);
+    document.getElementById('q-status').addEventListener('change', applyFilter);
+    document.getElementById('prev-btn').addEventListener('click', () => { if (page > 1) { page--; renderTable(); } });
+    document.getElementById('next-btn').addEventListener('click', () => { page++; renderTable(); });
+
+    loadData();
+    setInterval(() => {
+      const auto = document.getElementById('auto-refresh');
+      if (auto && auto.checked && !editingCode) {
+        loadData();
+      }
+    }, 3000);
+  </script>
+</body>
+</html>

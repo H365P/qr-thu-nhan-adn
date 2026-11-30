@@ -1,0 +1,20 @@
+{
+  "title": "Hướng dẫn đăng ký thu nhận mẫu ADN thân nhân liệt sĩ",
+  "subtitle": "Chương trình phối hợp giữa Bộ Công An và các cơ quan chức năng phục vụ xác định danh tính hài cốt liệt sĩ còn thiếu thông tin",
+  "guideImageUrl": "/media/so-do-quy-trinh.jpg",
+  "guideImages": [
+    "/media/so-do-quy-trinh.jpg",
+    "/media/poster-doc.jpg"
+  ],
+  "guideVideoUrl": "/media/huong-dan-ket-noi.mp4",
+  "guideVideoPoster": "/media/poster-ngang.jpg",
+  "vneidDeepLink": "vneid://",
+  "vneidAndroidUrl": "https://play.google.com/store/apps/details?id=com.vnid",
+  "vneidIosUrl": "https://apps.apple.com/vn/app/vneid/id1582750372",
+  "hotline": "1900 0368",
+  "steps": [
+    "Xem kỹ video và sơ đồ quy trình hướng dẫn kết nối, thu nhận mẫu ADN thân nhân liệt sĩ bên dưới.",
+    "Nhấn nút \"Mở ứng dụng VNeID\" (hoặc tải VNeID nếu điện thoại chưa cài đặt).",
+    "Đăng nhập VNeID mức 2 → Chọn mục Thông tin ADN / Thân nhân liệt sĩ → Điền thông tin theo hướng dẫn."
+  ]
+}

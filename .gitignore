@@ -1,0 +1,5 @@
+node_modules/
+output_qr/svg_pure/
+output_qr/svg_print/
+output_qr/png/
+data/scans.jsonl

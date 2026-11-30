@@ -1,0 +1,13 @@
+{
+  "name": "adn-qr-tracking",
+  "version": "1.0.0",
+  "description": "Hệ thống tạo mã QR chuẩn (Mục 3.6-3.8) và theo dõi lượt quét cho 680 điểm thu nhận ADN thân nhân liệt sĩ",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "generate": "node generate_qr.js"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}
