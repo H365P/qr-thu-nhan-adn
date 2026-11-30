@@ -1,12 +1,12 @@
 {
-  "_comment": "Cập nhật số lượng biển theo từng mã tỉnh (tổng = 680). Đợt 1: Đắk Lắk 30, Thái Nguyên 5, Thanh Hóa 100, Bắc Ninh 63, Lâm Đồng 10.",
+  "_comment": "Mã tỉnh viết tắt bằng chữ cái đầu: DL (Đắk Lắk) 30, TN (Thái Nguyên) 5, TH (Thanh Hóa) 100, BN (Bắc Ninh) 63, LD (Lâm Đồng) 10.",
   "baseUrl": "https://qr-thu-nhan-adn.onrender.com/q",
   "allocations": [
-    { "code": "DLK", "name": "Đắk Lắk", "count": 30 },
-    { "code": "TNG", "name": "Thái Nguyên", "count": 5 },
-    { "code": "THO", "name": "Thanh Hóa", "count": 100 },
-    { "code": "BNH", "name": "Bắc Ninh", "count": 63 },
-    { "code": "LDG", "name": "Lâm Đồng", "count": 10 },
+    { "code": "DL", "name": "Đắk Lắk", "count": 30 },
+    { "code": "TN", "name": "Thái Nguyên", "count": 5 },
+    { "code": "TH", "name": "Thanh Hóa", "count": 100 },
+    { "code": "BN", "name": "Bắc Ninh", "count": 63 },
+    { "code": "LD", "name": "Lâm Đồng", "count": 10 },
     { "code": "CHUA_CHOT", "name": "Chưa phân bổ tỉnh (dự phòng)", "count": 472 }
   ]
 }

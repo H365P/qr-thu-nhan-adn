@@ -1,21 +1,9 @@
 [
   {
-    "code": "DLK-001",
-    "provinceCode": "DLK",
+    "code": "DL-001",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-001",
-    "address": "",
-    "gps": "",
-    "status": "Chưa lắp đặt",
-    "note": "",
-    "scans": 7,
-    "lastScannedAt": "2026-11-30T06:34:23.093Z"
-  },
-  {
-    "code": "DLK-002",
-    "provinceCode": "DLK",
-    "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-002",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-001",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -24,58 +12,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-003",
-    "provinceCode": "DLK",
+    "code": "DL-002",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-003",
-    "address": "",
-    "gps": "",
-    "status": "Chưa lắp đặt",
-    "note": "",
-    "scans": 1,
-    "lastScannedAt": "2026-11-30T06:23:06.622Z"
-  },
-  {
-    "code": "DLK-004",
-    "provinceCode": "DLK",
-    "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-004",
-    "address": "",
-    "gps": "",
-    "status": "Chưa lắp đặt",
-    "note": "",
-    "scans": 1,
-    "lastScannedAt": "2026-11-30T06:22:06.277Z"
-  },
-  {
-    "code": "DLK-005",
-    "provinceCode": "DLK",
-    "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-005",
-    "address": "",
-    "gps": "",
-    "status": "Chưa lắp đặt",
-    "note": "",
-    "scans": 1,
-    "lastScannedAt": "2026-11-30T06:22:14.379Z"
-  },
-  {
-    "code": "DLK-006",
-    "provinceCode": "DLK",
-    "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-006",
-    "address": "",
-    "gps": "",
-    "status": "Chưa lắp đặt",
-    "note": "",
-    "scans": 1,
-    "lastScannedAt": "2026-11-30T06:23:52.323Z"
-  },
-  {
-    "code": "DLK-007",
-    "provinceCode": "DLK",
-    "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-007",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-002",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -84,10 +24,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-008",
-    "provinceCode": "DLK",
+    "code": "DL-003",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-008",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-003",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -96,10 +36,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-009",
-    "provinceCode": "DLK",
+    "code": "DL-004",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-009",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-004",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -108,10 +48,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-010",
-    "provinceCode": "DLK",
+    "code": "DL-005",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-010",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-005",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -120,10 +60,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-011",
-    "provinceCode": "DLK",
+    "code": "DL-006",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-011",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-006",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -132,10 +72,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-012",
-    "provinceCode": "DLK",
+    "code": "DL-007",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-012",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-007",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -144,10 +84,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-013",
-    "provinceCode": "DLK",
+    "code": "DL-008",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-013",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-008",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -156,10 +96,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-014",
-    "provinceCode": "DLK",
+    "code": "DL-009",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-014",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-009",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -168,10 +108,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-015",
-    "provinceCode": "DLK",
+    "code": "DL-010",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-015",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-010",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -180,10 +120,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-016",
-    "provinceCode": "DLK",
+    "code": "DL-011",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-016",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-011",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -192,10 +132,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-017",
-    "provinceCode": "DLK",
+    "code": "DL-012",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-017",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-012",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -204,10 +144,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-018",
-    "provinceCode": "DLK",
+    "code": "DL-013",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-018",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-013",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -216,10 +156,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-019",
-    "provinceCode": "DLK",
+    "code": "DL-014",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-019",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-014",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -228,10 +168,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-020",
-    "provinceCode": "DLK",
+    "code": "DL-015",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-020",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-015",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -240,10 +180,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-021",
-    "provinceCode": "DLK",
+    "code": "DL-016",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-021",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-016",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -252,10 +192,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-022",
-    "provinceCode": "DLK",
+    "code": "DL-017",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-022",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-017",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -264,10 +204,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-023",
-    "provinceCode": "DLK",
+    "code": "DL-018",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-023",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-018",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -276,10 +216,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-024",
-    "provinceCode": "DLK",
+    "code": "DL-019",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-024",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-019",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -288,10 +228,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-025",
-    "provinceCode": "DLK",
+    "code": "DL-020",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-025",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-020",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -300,10 +240,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-026",
-    "provinceCode": "DLK",
+    "code": "DL-021",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-026",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-021",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -312,10 +252,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-027",
-    "provinceCode": "DLK",
+    "code": "DL-022",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-027",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-022",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -324,10 +264,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-028",
-    "provinceCode": "DLK",
+    "code": "DL-023",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-028",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-023",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -336,10 +276,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-029",
-    "provinceCode": "DLK",
+    "code": "DL-024",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-029",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-024",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -348,10 +288,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "DLK-030",
-    "provinceCode": "DLK",
+    "code": "DL-025",
+    "provinceCode": "DL",
     "provinceName": "Đắk Lắk",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/DLK-030",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-025",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -360,10 +300,70 @@
     "lastScannedAt": null
   },
   {
-    "code": "TNG-001",
-    "provinceCode": "TNG",
+    "code": "DL-026",
+    "provinceCode": "DL",
+    "provinceName": "Đắk Lắk",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-026",
+    "address": "",
+    "gps": "",
+    "status": "Chưa lắp đặt",
+    "note": "",
+    "scans": 0,
+    "lastScannedAt": null
+  },
+  {
+    "code": "DL-027",
+    "provinceCode": "DL",
+    "provinceName": "Đắk Lắk",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-027",
+    "address": "",
+    "gps": "",
+    "status": "Chưa lắp đặt",
+    "note": "",
+    "scans": 0,
+    "lastScannedAt": null
+  },
+  {
+    "code": "DL-028",
+    "provinceCode": "DL",
+    "provinceName": "Đắk Lắk",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-028",
+    "address": "",
+    "gps": "",
+    "status": "Chưa lắp đặt",
+    "note": "",
+    "scans": 0,
+    "lastScannedAt": null
+  },
+  {
+    "code": "DL-029",
+    "provinceCode": "DL",
+    "provinceName": "Đắk Lắk",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-029",
+    "address": "",
+    "gps": "",
+    "status": "Chưa lắp đặt",
+    "note": "",
+    "scans": 0,
+    "lastScannedAt": null
+  },
+  {
+    "code": "DL-030",
+    "provinceCode": "DL",
+    "provinceName": "Đắk Lắk",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/DL-030",
+    "address": "",
+    "gps": "",
+    "status": "Chưa lắp đặt",
+    "note": "",
+    "scans": 0,
+    "lastScannedAt": null
+  },
+  {
+    "code": "TN-001",
+    "provinceCode": "TN",
     "provinceName": "Thái Nguyên",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/TNG-001",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TN-001",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -372,10 +372,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "TNG-002",
-    "provinceCode": "TNG",
+    "code": "TN-002",
+    "provinceCode": "TN",
     "provinceName": "Thái Nguyên",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/TNG-002",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TN-002",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -384,10 +384,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "TNG-003",
-    "provinceCode": "TNG",
+    "code": "TN-003",
+    "provinceCode": "TN",
     "provinceName": "Thái Nguyên",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/TNG-003",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TN-003",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -396,10 +396,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "TNG-004",
-    "provinceCode": "TNG",
+    "code": "TN-004",
+    "provinceCode": "TN",
     "provinceName": "Thái Nguyên",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/TNG-004",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TN-004",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -408,10 +408,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "TNG-005",
-    "provinceCode": "TNG",
+    "code": "TN-005",
+    "provinceCode": "TN",
     "provinceName": "Thái Nguyên",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/TNG-005",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TN-005",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -420,10 +420,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-001",
-    "provinceCode": "THO",
+    "code": "TH-001",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-001",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-001",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -432,10 +432,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-002",
-    "provinceCode": "THO",
+    "code": "TH-002",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-002",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-002",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -444,10 +444,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-003",
-    "provinceCode": "THO",
+    "code": "TH-003",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-003",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-003",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -456,10 +456,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-004",
-    "provinceCode": "THO",
+    "code": "TH-004",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-004",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-004",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -468,10 +468,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-005",
-    "provinceCode": "THO",
+    "code": "TH-005",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-005",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-005",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -480,10 +480,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-006",
-    "provinceCode": "THO",
+    "code": "TH-006",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-006",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-006",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -492,10 +492,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-007",
-    "provinceCode": "THO",
+    "code": "TH-007",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-007",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-007",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -504,10 +504,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-008",
-    "provinceCode": "THO",
+    "code": "TH-008",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-008",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-008",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -516,10 +516,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-009",
-    "provinceCode": "THO",
+    "code": "TH-009",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-009",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-009",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -528,10 +528,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-010",
-    "provinceCode": "THO",
+    "code": "TH-010",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-010",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-010",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -540,10 +540,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-011",
-    "provinceCode": "THO",
+    "code": "TH-011",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-011",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-011",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -552,10 +552,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-012",
-    "provinceCode": "THO",
+    "code": "TH-012",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-012",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-012",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -564,10 +564,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-013",
-    "provinceCode": "THO",
+    "code": "TH-013",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-013",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-013",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -576,10 +576,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-014",
-    "provinceCode": "THO",
+    "code": "TH-014",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-014",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-014",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -588,10 +588,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-015",
-    "provinceCode": "THO",
+    "code": "TH-015",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-015",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-015",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -600,10 +600,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-016",
-    "provinceCode": "THO",
+    "code": "TH-016",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-016",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-016",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -612,10 +612,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-017",
-    "provinceCode": "THO",
+    "code": "TH-017",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-017",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-017",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -624,10 +624,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-018",
-    "provinceCode": "THO",
+    "code": "TH-018",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-018",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-018",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -636,10 +636,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-019",
-    "provinceCode": "THO",
+    "code": "TH-019",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-019",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-019",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -648,10 +648,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-020",
-    "provinceCode": "THO",
+    "code": "TH-020",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-020",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-020",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -660,10 +660,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-021",
-    "provinceCode": "THO",
+    "code": "TH-021",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-021",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-021",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -672,10 +672,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-022",
-    "provinceCode": "THO",
+    "code": "TH-022",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-022",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-022",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -684,10 +684,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-023",
-    "provinceCode": "THO",
+    "code": "TH-023",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-023",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-023",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -696,10 +696,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-024",
-    "provinceCode": "THO",
+    "code": "TH-024",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-024",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-024",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -708,10 +708,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-025",
-    "provinceCode": "THO",
+    "code": "TH-025",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-025",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-025",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -720,10 +720,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-026",
-    "provinceCode": "THO",
+    "code": "TH-026",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-026",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-026",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -732,10 +732,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-027",
-    "provinceCode": "THO",
+    "code": "TH-027",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-027",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-027",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -744,10 +744,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-028",
-    "provinceCode": "THO",
+    "code": "TH-028",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-028",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-028",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -756,10 +756,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-029",
-    "provinceCode": "THO",
+    "code": "TH-029",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-029",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-029",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -768,10 +768,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-030",
-    "provinceCode": "THO",
+    "code": "TH-030",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-030",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-030",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -780,10 +780,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-031",
-    "provinceCode": "THO",
+    "code": "TH-031",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-031",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-031",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -792,10 +792,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-032",
-    "provinceCode": "THO",
+    "code": "TH-032",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-032",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-032",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -804,10 +804,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-033",
-    "provinceCode": "THO",
+    "code": "TH-033",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-033",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-033",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -816,10 +816,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-034",
-    "provinceCode": "THO",
+    "code": "TH-034",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-034",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-034",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -828,10 +828,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-035",
-    "provinceCode": "THO",
+    "code": "TH-035",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-035",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-035",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -840,10 +840,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-036",
-    "provinceCode": "THO",
+    "code": "TH-036",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-036",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-036",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -852,10 +852,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-037",
-    "provinceCode": "THO",
+    "code": "TH-037",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-037",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-037",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -864,10 +864,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-038",
-    "provinceCode": "THO",
+    "code": "TH-038",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-038",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-038",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -876,10 +876,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-039",
-    "provinceCode": "THO",
+    "code": "TH-039",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-039",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-039",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -888,10 +888,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-040",
-    "provinceCode": "THO",
+    "code": "TH-040",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-040",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-040",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -900,10 +900,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-041",
-    "provinceCode": "THO",
+    "code": "TH-041",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-041",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-041",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -912,10 +912,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-042",
-    "provinceCode": "THO",
+    "code": "TH-042",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-042",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-042",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -924,10 +924,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-043",
-    "provinceCode": "THO",
+    "code": "TH-043",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-043",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-043",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -936,10 +936,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-044",
-    "provinceCode": "THO",
+    "code": "TH-044",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-044",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-044",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -948,10 +948,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-045",
-    "provinceCode": "THO",
+    "code": "TH-045",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-045",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-045",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -960,10 +960,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-046",
-    "provinceCode": "THO",
+    "code": "TH-046",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-046",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-046",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -972,10 +972,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-047",
-    "provinceCode": "THO",
+    "code": "TH-047",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-047",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-047",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -984,10 +984,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-048",
-    "provinceCode": "THO",
+    "code": "TH-048",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-048",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-048",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -996,10 +996,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-049",
-    "provinceCode": "THO",
+    "code": "TH-049",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-049",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-049",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1008,10 +1008,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-050",
-    "provinceCode": "THO",
+    "code": "TH-050",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-050",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-050",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1020,10 +1020,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-051",
-    "provinceCode": "THO",
+    "code": "TH-051",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-051",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-051",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1032,10 +1032,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-052",
-    "provinceCode": "THO",
+    "code": "TH-052",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-052",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-052",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1044,10 +1044,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-053",
-    "provinceCode": "THO",
+    "code": "TH-053",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-053",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-053",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1056,10 +1056,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-054",
-    "provinceCode": "THO",
+    "code": "TH-054",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-054",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-054",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1068,10 +1068,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-055",
-    "provinceCode": "THO",
+    "code": "TH-055",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-055",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-055",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1080,10 +1080,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-056",
-    "provinceCode": "THO",
+    "code": "TH-056",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-056",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-056",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1092,10 +1092,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-057",
-    "provinceCode": "THO",
+    "code": "TH-057",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-057",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-057",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1104,10 +1104,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-058",
-    "provinceCode": "THO",
+    "code": "TH-058",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-058",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-058",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1116,10 +1116,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-059",
-    "provinceCode": "THO",
+    "code": "TH-059",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-059",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-059",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1128,10 +1128,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-060",
-    "provinceCode": "THO",
+    "code": "TH-060",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-060",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-060",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1140,10 +1140,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-061",
-    "provinceCode": "THO",
+    "code": "TH-061",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-061",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-061",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1152,10 +1152,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-062",
-    "provinceCode": "THO",
+    "code": "TH-062",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-062",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-062",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1164,10 +1164,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-063",
-    "provinceCode": "THO",
+    "code": "TH-063",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-063",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-063",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1176,10 +1176,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-064",
-    "provinceCode": "THO",
+    "code": "TH-064",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-064",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-064",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1188,10 +1188,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-065",
-    "provinceCode": "THO",
+    "code": "TH-065",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-065",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-065",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1200,10 +1200,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-066",
-    "provinceCode": "THO",
+    "code": "TH-066",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-066",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-066",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1212,10 +1212,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-067",
-    "provinceCode": "THO",
+    "code": "TH-067",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-067",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-067",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1224,10 +1224,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-068",
-    "provinceCode": "THO",
+    "code": "TH-068",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-068",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-068",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1236,10 +1236,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-069",
-    "provinceCode": "THO",
+    "code": "TH-069",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-069",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-069",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1248,10 +1248,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-070",
-    "provinceCode": "THO",
+    "code": "TH-070",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-070",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-070",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1260,10 +1260,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-071",
-    "provinceCode": "THO",
+    "code": "TH-071",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-071",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-071",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1272,10 +1272,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-072",
-    "provinceCode": "THO",
+    "code": "TH-072",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-072",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-072",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1284,10 +1284,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-073",
-    "provinceCode": "THO",
+    "code": "TH-073",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-073",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-073",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1296,10 +1296,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-074",
-    "provinceCode": "THO",
+    "code": "TH-074",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-074",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-074",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1308,10 +1308,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-075",
-    "provinceCode": "THO",
+    "code": "TH-075",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-075",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-075",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1320,10 +1320,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-076",
-    "provinceCode": "THO",
+    "code": "TH-076",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-076",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-076",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1332,10 +1332,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-077",
-    "provinceCode": "THO",
+    "code": "TH-077",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-077",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-077",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1344,10 +1344,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-078",
-    "provinceCode": "THO",
+    "code": "TH-078",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-078",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-078",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1356,10 +1356,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-079",
-    "provinceCode": "THO",
+    "code": "TH-079",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-079",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-079",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1368,10 +1368,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-080",
-    "provinceCode": "THO",
+    "code": "TH-080",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-080",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-080",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1380,10 +1380,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-081",
-    "provinceCode": "THO",
+    "code": "TH-081",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-081",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-081",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1392,10 +1392,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-082",
-    "provinceCode": "THO",
+    "code": "TH-082",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-082",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-082",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1404,10 +1404,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-083",
-    "provinceCode": "THO",
+    "code": "TH-083",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-083",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-083",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1416,10 +1416,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-084",
-    "provinceCode": "THO",
+    "code": "TH-084",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-084",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-084",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1428,10 +1428,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-085",
-    "provinceCode": "THO",
+    "code": "TH-085",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-085",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-085",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1440,10 +1440,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-086",
-    "provinceCode": "THO",
+    "code": "TH-086",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-086",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-086",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1452,10 +1452,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-087",
-    "provinceCode": "THO",
+    "code": "TH-087",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-087",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-087",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1464,10 +1464,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-088",
-    "provinceCode": "THO",
+    "code": "TH-088",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-088",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-088",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1476,10 +1476,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-089",
-    "provinceCode": "THO",
+    "code": "TH-089",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-089",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-089",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1488,10 +1488,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-090",
-    "provinceCode": "THO",
+    "code": "TH-090",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-090",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-090",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1500,10 +1500,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-091",
-    "provinceCode": "THO",
+    "code": "TH-091",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-091",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-091",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1512,10 +1512,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-092",
-    "provinceCode": "THO",
+    "code": "TH-092",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-092",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-092",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1524,10 +1524,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-093",
-    "provinceCode": "THO",
+    "code": "TH-093",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-093",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-093",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1536,10 +1536,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-094",
-    "provinceCode": "THO",
+    "code": "TH-094",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-094",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-094",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1548,10 +1548,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-095",
-    "provinceCode": "THO",
+    "code": "TH-095",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-095",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-095",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1560,10 +1560,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-096",
-    "provinceCode": "THO",
+    "code": "TH-096",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-096",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-096",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1572,10 +1572,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-097",
-    "provinceCode": "THO",
+    "code": "TH-097",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-097",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-097",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1584,10 +1584,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-098",
-    "provinceCode": "THO",
+    "code": "TH-098",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-098",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-098",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1596,10 +1596,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-099",
-    "provinceCode": "THO",
+    "code": "TH-099",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-099",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-099",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1608,10 +1608,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "THO-100",
-    "provinceCode": "THO",
+    "code": "TH-100",
+    "provinceCode": "TH",
     "provinceName": "Thanh Hóa",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/THO-100",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/TH-100",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1620,10 +1620,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-001",
-    "provinceCode": "BNH",
+    "code": "BN-001",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-001",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-001",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1632,10 +1632,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-002",
-    "provinceCode": "BNH",
+    "code": "BN-002",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-002",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-002",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1644,10 +1644,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-003",
-    "provinceCode": "BNH",
+    "code": "BN-003",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-003",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-003",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1656,10 +1656,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-004",
-    "provinceCode": "BNH",
+    "code": "BN-004",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-004",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-004",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1668,10 +1668,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-005",
-    "provinceCode": "BNH",
+    "code": "BN-005",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-005",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-005",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1680,10 +1680,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-006",
-    "provinceCode": "BNH",
+    "code": "BN-006",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-006",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-006",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1692,10 +1692,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-007",
-    "provinceCode": "BNH",
+    "code": "BN-007",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-007",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-007",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1704,10 +1704,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-008",
-    "provinceCode": "BNH",
+    "code": "BN-008",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-008",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-008",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1716,10 +1716,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-009",
-    "provinceCode": "BNH",
+    "code": "BN-009",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-009",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-009",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1728,10 +1728,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-010",
-    "provinceCode": "BNH",
+    "code": "BN-010",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-010",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-010",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1740,10 +1740,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-011",
-    "provinceCode": "BNH",
+    "code": "BN-011",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-011",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-011",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1752,10 +1752,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-012",
-    "provinceCode": "BNH",
+    "code": "BN-012",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-012",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-012",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1764,10 +1764,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-013",
-    "provinceCode": "BNH",
+    "code": "BN-013",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-013",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-013",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1776,10 +1776,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-014",
-    "provinceCode": "BNH",
+    "code": "BN-014",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-014",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-014",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1788,10 +1788,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-015",
-    "provinceCode": "BNH",
+    "code": "BN-015",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-015",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-015",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1800,10 +1800,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-016",
-    "provinceCode": "BNH",
+    "code": "BN-016",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-016",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-016",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1812,10 +1812,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-017",
-    "provinceCode": "BNH",
+    "code": "BN-017",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-017",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-017",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1824,10 +1824,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-018",
-    "provinceCode": "BNH",
+    "code": "BN-018",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-018",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-018",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1836,10 +1836,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-019",
-    "provinceCode": "BNH",
+    "code": "BN-019",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-019",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-019",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1848,10 +1848,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-020",
-    "provinceCode": "BNH",
+    "code": "BN-020",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-020",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-020",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1860,10 +1860,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-021",
-    "provinceCode": "BNH",
+    "code": "BN-021",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-021",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-021",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1872,10 +1872,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-022",
-    "provinceCode": "BNH",
+    "code": "BN-022",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-022",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-022",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1884,10 +1884,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-023",
-    "provinceCode": "BNH",
+    "code": "BN-023",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-023",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-023",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1896,10 +1896,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-024",
-    "provinceCode": "BNH",
+    "code": "BN-024",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-024",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-024",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1908,10 +1908,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-025",
-    "provinceCode": "BNH",
+    "code": "BN-025",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-025",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-025",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1920,10 +1920,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-026",
-    "provinceCode": "BNH",
+    "code": "BN-026",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-026",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-026",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1932,10 +1932,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-027",
-    "provinceCode": "BNH",
+    "code": "BN-027",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-027",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-027",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1944,10 +1944,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-028",
-    "provinceCode": "BNH",
+    "code": "BN-028",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-028",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-028",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1956,10 +1956,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-029",
-    "provinceCode": "BNH",
+    "code": "BN-029",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-029",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-029",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1968,10 +1968,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-030",
-    "provinceCode": "BNH",
+    "code": "BN-030",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-030",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-030",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1980,10 +1980,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-031",
-    "provinceCode": "BNH",
+    "code": "BN-031",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-031",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-031",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -1992,10 +1992,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-032",
-    "provinceCode": "BNH",
+    "code": "BN-032",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-032",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-032",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2004,10 +2004,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-033",
-    "provinceCode": "BNH",
+    "code": "BN-033",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-033",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-033",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2016,10 +2016,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-034",
-    "provinceCode": "BNH",
+    "code": "BN-034",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-034",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-034",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2028,10 +2028,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-035",
-    "provinceCode": "BNH",
+    "code": "BN-035",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-035",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-035",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2040,10 +2040,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-036",
-    "provinceCode": "BNH",
+    "code": "BN-036",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-036",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-036",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2052,10 +2052,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-037",
-    "provinceCode": "BNH",
+    "code": "BN-037",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-037",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-037",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2064,10 +2064,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-038",
-    "provinceCode": "BNH",
+    "code": "BN-038",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-038",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-038",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2076,10 +2076,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-039",
-    "provinceCode": "BNH",
+    "code": "BN-039",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-039",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-039",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2088,10 +2088,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-040",
-    "provinceCode": "BNH",
+    "code": "BN-040",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-040",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-040",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2100,10 +2100,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-041",
-    "provinceCode": "BNH",
+    "code": "BN-041",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-041",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-041",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2112,10 +2112,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-042",
-    "provinceCode": "BNH",
+    "code": "BN-042",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-042",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-042",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2124,10 +2124,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-043",
-    "provinceCode": "BNH",
+    "code": "BN-043",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-043",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-043",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2136,10 +2136,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-044",
-    "provinceCode": "BNH",
+    "code": "BN-044",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-044",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-044",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2148,10 +2148,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-045",
-    "provinceCode": "BNH",
+    "code": "BN-045",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-045",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-045",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2160,10 +2160,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-046",
-    "provinceCode": "BNH",
+    "code": "BN-046",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-046",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-046",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2172,10 +2172,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-047",
-    "provinceCode": "BNH",
+    "code": "BN-047",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-047",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-047",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2184,10 +2184,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-048",
-    "provinceCode": "BNH",
+    "code": "BN-048",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-048",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-048",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2196,10 +2196,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-049",
-    "provinceCode": "BNH",
+    "code": "BN-049",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-049",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-049",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2208,10 +2208,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-050",
-    "provinceCode": "BNH",
+    "code": "BN-050",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-050",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-050",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2220,10 +2220,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-051",
-    "provinceCode": "BNH",
+    "code": "BN-051",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-051",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-051",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2232,10 +2232,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-052",
-    "provinceCode": "BNH",
+    "code": "BN-052",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-052",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-052",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2244,10 +2244,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-053",
-    "provinceCode": "BNH",
+    "code": "BN-053",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-053",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-053",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2256,10 +2256,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-054",
-    "provinceCode": "BNH",
+    "code": "BN-054",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-054",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-054",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2268,10 +2268,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-055",
-    "provinceCode": "BNH",
+    "code": "BN-055",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-055",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-055",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2280,10 +2280,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-056",
-    "provinceCode": "BNH",
+    "code": "BN-056",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-056",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-056",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2292,10 +2292,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-057",
-    "provinceCode": "BNH",
+    "code": "BN-057",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-057",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-057",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2304,10 +2304,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-058",
-    "provinceCode": "BNH",
+    "code": "BN-058",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-058",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-058",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2316,10 +2316,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-059",
-    "provinceCode": "BNH",
+    "code": "BN-059",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-059",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-059",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2328,10 +2328,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-060",
-    "provinceCode": "BNH",
+    "code": "BN-060",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-060",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-060",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2340,10 +2340,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-061",
-    "provinceCode": "BNH",
+    "code": "BN-061",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-061",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-061",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2352,10 +2352,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-062",
-    "provinceCode": "BNH",
+    "code": "BN-062",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-062",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-062",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2364,10 +2364,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "BNH-063",
-    "provinceCode": "BNH",
+    "code": "BN-063",
+    "provinceCode": "BN",
     "provinceName": "Bắc Ninh",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/BNH-063",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/BN-063",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2376,10 +2376,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "LDG-001",
-    "provinceCode": "LDG",
+    "code": "LD-001",
+    "provinceCode": "LD",
     "provinceName": "Lâm Đồng",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/LDG-001",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/LD-001",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2388,10 +2388,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "LDG-002",
-    "provinceCode": "LDG",
+    "code": "LD-002",
+    "provinceCode": "LD",
     "provinceName": "Lâm Đồng",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/LDG-002",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/LD-002",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2400,10 +2400,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "LDG-003",
-    "provinceCode": "LDG",
+    "code": "LD-003",
+    "provinceCode": "LD",
     "provinceName": "Lâm Đồng",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/LDG-003",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/LD-003",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2412,10 +2412,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "LDG-004",
-    "provinceCode": "LDG",
+    "code": "LD-004",
+    "provinceCode": "LD",
     "provinceName": "Lâm Đồng",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/LDG-004",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/LD-004",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2424,10 +2424,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "LDG-005",
-    "provinceCode": "LDG",
+    "code": "LD-005",
+    "provinceCode": "LD",
     "provinceName": "Lâm Đồng",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/LDG-005",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/LD-005",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2436,10 +2436,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "LDG-006",
-    "provinceCode": "LDG",
+    "code": "LD-006",
+    "provinceCode": "LD",
     "provinceName": "Lâm Đồng",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/LDG-006",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/LD-006",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2448,10 +2448,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "LDG-007",
-    "provinceCode": "LDG",
+    "code": "LD-007",
+    "provinceCode": "LD",
     "provinceName": "Lâm Đồng",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/LDG-007",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/LD-007",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2460,10 +2460,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "LDG-008",
-    "provinceCode": "LDG",
+    "code": "LD-008",
+    "provinceCode": "LD",
     "provinceName": "Lâm Đồng",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/LDG-008",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/LD-008",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2472,10 +2472,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "LDG-009",
-    "provinceCode": "LDG",
+    "code": "LD-009",
+    "provinceCode": "LD",
     "provinceName": "Lâm Đồng",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/LDG-009",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/LD-009",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
@@ -2484,10 +2484,10 @@
     "lastScannedAt": null
   },
   {
-    "code": "LDG-010",
-    "provinceCode": "LDG",
+    "code": "LD-010",
+    "provinceCode": "LD",
     "provinceName": "Lâm Đồng",
-    "url": "https://qr-thu-nhan-adn.onrender.com/q/LDG-010",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/LD-010",
     "address": "",
     "gps": "",
     "status": "Chưa lắp đặt",
