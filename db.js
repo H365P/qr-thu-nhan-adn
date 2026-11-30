@@ -78,9 +78,6 @@ async function init() {
     );
   `);
 
-  // Clean up old 3-letter test prefixes (except DLK) and temporary DL prefix
-  await pool.query(`DELETE FROM signs WHERE province_code IN ('DL', 'TNG', 'THO', 'BNH', 'LDG')`);
-
   // Seed initial signs from data/signs.json without overwriting existing DB records
   const seedSigns = readJson(SIGNS_PATH, []);
   if (seedSigns.length > 0) {
@@ -121,6 +118,19 @@ async function init() {
     `INSERT INTO app_config (id, data) VALUES (1, $1::jsonb) ON CONFLICT (id) DO NOTHING`,
     [JSON.stringify(seedConfig)]
   );
+
+  // Ensure signs.scans never falls behind the scans audit log
+  await pool.query(`
+    UPDATE signs s
+    SET scans = GREATEST(s.scans, sub.cnt),
+        last_scanned_at = COALESCE(s.last_scanned_at, sub.last_at)
+    FROM (
+      SELECT code, COUNT(*)::int AS cnt, MAX(scanned_at) AS last_at
+      FROM scans
+      GROUP BY code
+    ) sub
+    WHERE s.code = sub.code AND s.scans < sub.cnt
+  `);
 
   console.log('Storage: PostgreSQL connected & initialized');
 }
