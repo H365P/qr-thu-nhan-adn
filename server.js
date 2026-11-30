@@ -244,7 +244,17 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true, config: updated });
     }
 
-    // 7. Export CSV for nghiệm thu
+    // 7. Export JSON backup snapshot
+    if (req.method === 'GET' && pathname === '/api/backup.json') {
+      const payload = await db.saveBackupSnapshot();
+      res.writeHead(200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Content-Disposition': 'attachment; filename="backup_qr_adn.json"'
+      });
+      return res.end(JSON.stringify(payload, null, 2));
+    }
+
+    // 8. Export CSV for nghiệm thu
     if (req.method === 'GET' && pathname === '/api/export.csv') {
       const signs = await db.getAllSigns();
       const header = ['STT', 'Ma_Bien', 'Ma_Tinh', 'Ten_Tinh', 'URL_QR', 'Dia_Diem_Lap_Dat', 'Toa_Do_GPS', 'Trang_Thai', 'Luot_Quet', 'Lan_Quet_Cuoi', 'Ghi_Chu'];
@@ -280,6 +290,11 @@ const server = http.createServer(async (req, res) => {
 
 db.init()
   .then(() => {
+    // Auto-backup every 30 minutes
+    setInterval(() => {
+      db.saveBackupSnapshot().catch((err) => console.error('Auto-backup error:', err));
+    }, 30 * 60 * 1000);
+
     server.listen(PORT, () => {
       console.log(`Server đang chạy tại: http://localhost:${PORT}`);
       console.log(`- Trang quản trị & gán vị trí: http://localhost:${PORT}/admin`);

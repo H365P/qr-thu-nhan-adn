@@ -69,6 +69,15 @@ async function init() {
     );
   `);
 
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS backups (
+      id SERIAL PRIMARY KEY,
+      created_at TIMESTAMPTZ DEFAULT NOW(),
+      total_scans INTEGER DEFAULT 0,
+      payload JSONB NOT NULL
+    );
+  `);
+
   // Seed initial signs from data/signs.json without overwriting existing DB records
   const seedSigns = readJson(SIGNS_PATH, []);
   if (seedSigns.length > 0) {
@@ -268,6 +277,31 @@ async function addSignsBatch({ provinceCode, provinceName, startNumber, count, b
   return { added, totalRequested: total };
 }
 
+async function saveBackupSnapshot() {
+  const [signs, config] = await Promise.all([getAllSigns(), getConfig()]);
+  const totalScans = signs.reduce((acc, s) => acc + (s.scans || 0), 0);
+  const payload = { backedUpAt: new Date().toISOString(), totalScans, signs, config };
+
+  const backupDir = path.join(ROOT, 'backups');
+  fs.mkdirSync(backupDir, { recursive: true });
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 16);
+  fs.writeFileSync(path.join(backupDir, `backup_${stamp}.json`), JSON.stringify(payload, null, 2), 'utf8');
+
+  if (pool) {
+    await pool.query(
+      `INSERT INTO backups (total_scans, payload) VALUES ($1, $2::jsonb)`,
+      [totalScans, JSON.stringify(payload)]
+    );
+    // Keep last 48 snapshots (24 hours) in DB
+    await pool.query(`
+      DELETE FROM backups WHERE id NOT IN (
+        SELECT id FROM backups ORDER BY id DESC LIMIT 48
+      )
+    `);
+  }
+  return payload;
+}
+
 module.exports = {
   init,
   isPostgres: () => Boolean(pool),
@@ -276,5 +310,6 @@ module.exports = {
   getAllSigns,
   recordScan,
   updateSign,
-  addSignsBatch
+  addSignsBatch,
+  saveBackupSnapshot
 };
