@@ -3,7 +3,7 @@
   "baseUrl": "https://qr-thu-nhan-adn.onrender.com/q",
   "allocations": [
     { "code": "DLK", "name": "Đắk Lắk", "count": 30 },
-    { "code": "TN", "name": "Thái Nguyên", "count": 5 },
+    { "code": "TN", "name": "Thái Nguyên", "count": 20 },
     { "code": "TH", "name": "Thanh Hóa", "count": 100 },
     { "code": "BN", "name": "Bắc Ninh", "count": 63 },
     { "code": "LD", "name": "Lâm Đồng", "count": 10 }
