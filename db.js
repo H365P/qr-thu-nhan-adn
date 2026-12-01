@@ -79,7 +79,7 @@ async function init() {
   `);
 
   // Remove unallocated placeholder rows if present
-  await pool.query(`DELETE FROM signs WHERE province_code = 'CHUA_CHOT'`);
+  await pool.query(`DELETE FROM signs WHERE province_code IN ('CHUA_CHOT', 'DNA') AND scans = 0`);
 
   // Seed initial signs from data/signs.json without overwriting existing DB records
   const seedSigns = readJson(SIGNS_PATH, []);
