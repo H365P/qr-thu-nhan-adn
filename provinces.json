@@ -12,7 +12,7 @@
     { "code": "DB", "name": "Điện Biên", "count": 10 },
     { "code": "CT", "name": "Cần Thơ", "count": 10 },
     { "code": "DNAI", "name": "Đồng Nai", "count": 6 },
-    { "code": "HCM", "name": "TP. Hồ Chí Minh", "count": 50 },
+    { "code": "HCM", "name": "TP. Hồ Chí Minh", "count": 11 },
     { "code": "AG", "name": "An Giang", "count": 8 },
     { "code": "CB", "name": "Cao Bằng", "count": 30 },
     { "code": "NB", "name": "Ninh Bình", "count": 47 },

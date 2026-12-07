@@ -80,6 +80,8 @@ async function init() {
 
   // Remove unallocated placeholder rows if present
   await pool.query(`DELETE FROM signs WHERE province_code IN ('CHUA_CHOT', 'DNA') AND scans = 0`);
+  // Remove reduced HCM signs (HCM-012..050) if un-scanned
+  await pool.query(`DELETE FROM signs WHERE province_code = 'HCM' AND code > 'HCM-011' AND scans = 0`);
 
   // Seed initial signs from data/signs.json without overwriting existing DB records
   const seedSigns = readJson(SIGNS_PATH, []);
