@@ -5100,6 +5100,18 @@
     "lastScannedAt": null
   },
   {
+    "code": "QT-006",
+    "provinceCode": "QT",
+    "provinceName": "Quảng Trị",
+    "url": "https://qr-thu-nhan-adn.onrender.com/q/QT-006",
+    "address": "",
+    "gps": "",
+    "status": "Chưa lắp đặt",
+    "note": "",
+    "scans": 0,
+    "lastScannedAt": null
+  },
+  {
     "code": "HT-001",
     "provinceCode": "HT",
     "provinceName": "Hà Tĩnh",
