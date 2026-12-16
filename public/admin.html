@@ -215,6 +215,7 @@
       <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;">
         <input type="checkbox" id="auto-refresh" checked /> Tự động cập nhật (3s)
       </label>
+      <a class="btn" href="/boc-so" target="_blank">Mở trang Bốc số (/boc-so)</a>
       <a class="btn" href="/api/export.csv">Xuất Excel (CSV) nghiệm thu</a>
       <button class="btn btn-primary" onclick="loadData()">Làm mới dữ liệu</button>
     </div>
@@ -242,6 +243,7 @@
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="signs">Danh sách biển &amp; Vị trí</button>
+      <button class="tab-btn" data-tab="tools">Khóa dải đã in &amp; Nhập Excel</button>
       <button class="tab-btn" data-tab="batch">Thêm đợt biển mới</button>
       <button class="tab-btn" data-tab="config">Cấu hình nội dung hướng dẫn (Dynamic QR)</button>
     </div>
@@ -254,7 +256,9 @@
         </select>
         <select id="q-status">
           <option value="">Tất cả trạng thái</option>
-          <option value="Chưa lắp đặt">Chưa lắp đặt</option>
+          <option value="Chưa lắp đặt">Chưa lắp đặt (Còn trống)</option>
+          <option value="Đã bốc số">Đã bốc số</option>
+          <option value="Đã giao in">Đã giao in</option>
           <option value="Đã lắp đặt">Đã lắp đặt</option>
         </select>
       </div>
@@ -281,6 +285,50 @@
         <div style="display:flex; gap:8px;">
           <button class="btn" id="prev-btn">Trang trước</button>
           <button class="btn" id="next-btn">Trang sau</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-tools" class="panel" style="display:none;">
+      <div class="form-grid" style="margin-bottom:26px;">
+        <h3 style="margin:0;">1. Khóa dải mã đã in trước (để trang /boc-so tự động nhảy qua)</h3>
+        <form id="lock-form" class="form-grid">
+          <div class="field">
+            <label>Mã tỉnh (VD: DLK, TH, BN...)</label>
+            <input type="text" id="l-prov" placeholder="VD: DLK" required />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field">
+              <label>Từ số (VD: 1)</label>
+              <input type="number" id="l-start" value="1" min="1" required />
+            </div>
+            <div class="field">
+              <label>Đến số (VD: 30)</label>
+              <input type="number" id="l-end" value="30" min="1" required />
+            </div>
+          </div>
+          <div class="field">
+            <label>Ghi chú (VD: Đã gửi in đợt 1)</label>
+            <input type="text" id="l-note" placeholder="Đã gửi in đợt 1" />
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary">Khóa dải mã này</button>
+            <span id="l-msg" style="margin-left:10px;color:#15803d;font-weight:600;"></span>
+          </div>
+        </form>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;" />
+
+      <div class="form-grid">
+        <h3 style="margin:0;">2. Cập nhật vị trí hàng loạt từ Excel (Dán bảng từ Excel)</h3>
+        <p style="margin:0;color:var(--muted);font-size:13px;">
+          Copy các dòng từ Excel theo thứ tự cột: <code>Mã biển | Địa điểm lắp đặt | Tọa độ GPS | Trạng thái</code> rồi dán vào ô bên dưới (chỉ cập nhật các dòng có dữ liệu, không ảnh hưởng lượt quét):
+        </p>
+        <textarea id="bulk-text" rows="6" placeholder="DLK-001&#9;Ngã tư Phan Chu Trinh, BMT&#9;12.6667, 108.0383&#9;Đã lắp đặt"></textarea>
+        <div>
+          <button type="button" class="btn btn-primary" onclick="runBulkImport()">Cập nhật hàng loạt</button>
+          <span id="bulk-msg" style="margin-left:10px;color:#15803d;font-weight:600;"></span>
         </div>
       </div>
     </section>
@@ -396,6 +444,7 @@
         btn.classList.add('active');
         const tab = btn.dataset.tab;
         document.getElementById('tab-signs').style.display = tab === 'signs' ? 'block' : 'none';
+        document.getElementById('tab-tools').style.display = tab === 'tools' ? 'block' : 'none';
         document.getElementById('tab-batch').style.display = tab === 'batch' ? 'block' : 'none';
         document.getElementById('tab-config').style.display = tab === 'config' ? 'block' : 'none';
       });
@@ -470,16 +519,19 @@
       slice.forEach(s => {
         const tr = document.createElement('tr');
         const pillClass = s.status === 'Đã lắp đặt' ? 'pill-ok' : 'pill-warn';
+        const canRevoke = s.status === 'Đã bốc số' || s.status === 'Đã giao in';
+        const ownerInfo = s.assignedTo ? `<div style="font-size:11px;color:#64748b;">${s.assignedTo} ${s.assignedPhone ? '('+s.assignedPhone+')' : ''}</div>` : '';
         tr.innerHTML = `
           <td class="code">${s.code}</td>
           <td>${s.provinceName}</td>
-          <td>${s.address || '<span style="color:#94a3b8">Chưa gán vị trí</span>'}</td>
+          <td>${s.address || '<span style="color:#94a3b8">Chưa gán vị trí</span>'}${ownerInfo}</td>
           <td>${s.gps || '-'}</td>
           <td><span class="pill ${pillClass}">${s.status}</span></td>
           <td><strong>${s.scans}</strong></td>
           <td style="white-space:nowrap;">
             <button class="btn" onclick="openModal('${s.code}')">Gán vị trí</button>
             <a class="btn" href="/q/${s.code}" target="_blank">Test quét</a>
+            ${canRevoke ? `<button class="btn" onclick="revokeSign('${s.code}')">Thu hồi</button>` : ''}
           </td>
         `;
         tbody.appendChild(tr);
@@ -525,6 +577,56 @@
       closeModal();
       await loadData();
     });
+
+    async function revokeSign(code) {
+      if (!confirm(`Thu hồi mã ${code} về trạng thái "Chưa lắp đặt" (giữ nguyên lượt quét)?`)) return;
+      await fetch(`/api/signs/${encodeURIComponent(code)}/revoke`, { method: 'POST' });
+      await loadData();
+    }
+
+    document.getElementById('lock-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/signs/lock-range', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          provinceCode: document.getElementById('l-prov').value.trim(),
+          startNum: Number(document.getElementById('l-start').value),
+          endNum: Number(document.getElementById('l-end').value),
+          note: document.getElementById('l-note').value.trim()
+        })
+      });
+      const out = await res.json();
+      const msg = document.getElementById('l-msg');
+      msg.textContent = out.ok ? `Đã khóa ${out.updated} mã!` : (out.error || 'Có lỗi');
+      await loadData();
+      setTimeout(() => { msg.textContent = ''; }, 3500);
+    });
+
+    async function runBulkImport() {
+      const raw = document.getElementById('bulk-text').value.trim();
+      if (!raw) return;
+      const rows = raw.split(/\r?\n/).map(line => {
+        const cols = line.includes('\t') ? line.split('\t') : line.split(',');
+        return {
+          code: (cols[0] || '').trim(),
+          address: (cols[1] || '').trim(),
+          gps: (cols[2] || '').trim(),
+          status: (cols[3] || 'Đã lắp đặt').trim()
+        };
+      }).filter(r => r.code && r.address);
+
+      const res = await fetch('/api/signs/bulk-update', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ rows })
+      });
+      const out = await res.json();
+      const msg = document.getElementById('bulk-msg');
+      msg.textContent = out.ok ? `Đã cập nhật ${out.updated} mã biển!` : (out.error || 'Có lỗi');
+      await loadData();
+      setTimeout(() => { msg.textContent = ''; }, 3500);
+    }
 
     document.getElementById('batch-form').addEventListener('submit', async (e) => {
       e.preventDefault();

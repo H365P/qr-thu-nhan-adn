@@ -22,6 +22,7 @@ const PORT = process.env.PORT || 3000;
 const ROOT = __dirname;
 const GUIDE_HTML_PATH = path.join(ROOT, 'public', 'guide.html');
 const ADMIN_HTML_PATH = path.join(ROOT, 'public', 'admin.html');
+const BOC_SO_HTML_PATH = path.join(ROOT, 'public', 'boc-so.html');
 const MEDIA_DIR = path.join(ROOT, 'public', 'media');
 const MIME_TYPES = {
   '.jpg': 'image/jpeg',
@@ -133,6 +134,109 @@ const server = http.createServer(async (req, res) => {
       return res.end(html);
     }
 
+    // 2.5 Queue Dispenser UI (/boc-so)
+    if (req.method === 'GET' && pathname === '/boc-so') {
+      const html = fs.readFileSync(BOC_SO_HTML_PATH, 'utf8');
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      return res.end(html);
+    }
+
+    // 2.6 On-demand 30x30cm SVG QR for any code
+    if (req.method === 'GET' && pathname.startsWith('/api/qr-svg/')) {
+      const code = decodeURIComponent(pathname.slice('/api/qr-svg/'.length)).replace(/\.svg$/i, '').trim().toUpperCase();
+      if (!code) return sendJson(res, 400, { error: 'Thiếu mã biển' });
+      const hostHeader = req.headers.host || `localhost:${PORT}`;
+      const proto = req.headers['x-forwarded-proto'] || (hostHeader.includes('onrender.com') || hostHeader.includes('trycloudflare.com') ? 'https' : 'http');
+      const targetUrl = `${proto}://${hostHeader}/q/${code}`;
+      const pureSvg = await QRCode.toString(targetUrl, {
+        type: 'svg',
+        errorCorrectionLevel: 'Q',
+        margin: 4,
+        color: { dark: '#000000', light: '#FFFFFF' }
+      });
+      const vbMatch = pureSvg.match(/viewBox="0 0 (\d+) (\d+)"/);
+      const size = vbMatch ? Number(vbMatch[1]) : 41;
+      const inner = pureSvg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+      const svg30 = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="300mm" height="300mm" viewBox="0 0 300 300">
+  <rect width="300" height="300" fill="#FFFFFF"/>
+  <g transform="translate(24, 4) scale(${(252 / size).toFixed(6)})">${inner}</g>
+  <text x="150" y="264" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#111111">Quét mã để xem hướng dẫn đăng ký</text>
+  <text x="150" y="280" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#991B1B">${escapeHtml(code)}</text>
+</svg>`;
+      res.writeHead(200, {
+        'Content-Type': 'image/svg+xml; charset=utf-8',
+        'Content-Disposition': `attachment; filename="${code}_30x30cm.svg"`
+      });
+      return res.end(svg30);
+    }
+
+    // 2.7 Provinces summary + dispensed list for /boc-so
+    if (req.method === 'GET' && pathname === '/api/provinces-summary') {
+      const signs = await db.getAllSigns();
+      const map = new Map();
+      const dispensedList = [];
+      for (const s of signs) {
+        if (!map.has(s.provinceCode)) {
+          map.set(s.provinceCode, { code: s.provinceCode, name: s.provinceName, total: 0, available: 0, used: 0 });
+        }
+        const entry = map.get(s.provinceCode);
+        entry.total++;
+        if (s.status === 'Chưa lắp đặt' || !s.status) entry.available++;
+        else entry.used++;
+        if (s.status === 'Đã bốc số' || s.status === 'Đã lắp đặt') {
+          dispensedList.push({
+            code: s.code,
+            provinceCode: s.provinceCode,
+            provinceName: s.provinceName,
+            address: s.address,
+            assignedTo: s.assignedTo,
+            assignedPhone: s.assignedPhone,
+            assignedAt: s.assignedAt,
+            status: s.status
+          });
+        }
+      }
+      return sendJson(res, 200, { provinces: Array.from(map.values()), recentDispensed: dispensedList.slice(-100).reverse() });
+    }
+
+    // 2.8 Atomic queue dispense endpoint
+    if (req.method === 'POST' && pathname === '/api/dispense') {
+      const body = await readBody(req);
+      if (!body.provinceCode || !body.assignedTo || !body.assignedPhone || !body.address) {
+        return sendJson(res, 400, { error: 'Vui lòng nhập đầy đủ Tỉnh, Họ tên, SĐT và Địa điểm lắp đặt' });
+      }
+      const result = await db.dispenseSigns({
+        provinceCode: body.provinceCode,
+        count: body.count || 1,
+        assignedTo: body.assignedTo,
+        assignedPhone: body.assignedPhone,
+        address: body.address,
+        gps: body.gps || ''
+      });
+      if (result.dispensed.length === 0) {
+        return sendJson(res, 409, { error: 'Tỉnh này đã hết mã QR chưa bốc. Vui lòng liên hệ quản trị viên để cấp thêm.' });
+      }
+      return sendJson(res, 200, { ok: true, ...result });
+    }
+
+    // 2.9 Report location for already-printed QR codes
+    if (req.method === 'POST' && pathname === '/api/report-location') {
+      const body = await readBody(req);
+      const code = String(body.code || '').trim().toUpperCase();
+      if (!code || !body.address) {
+        return sendJson(res, 400, { error: 'Vui lòng nhập Mã biển và Địa điểm lắp đặt' });
+      }
+      const sign = await db.updateSign(code, {
+        address: String(body.address).trim(),
+        gps: String(body.gps || '').trim(),
+        status: 'Đã lắp đặt',
+        note: body.assignedTo ? `Báo cáo bởi: ${body.assignedTo} (${body.assignedPhone || ''})` : undefined
+      });
+      if (!sign) return sendJson(res, 404, { error: `Không tìm thấy mã biển ${code} trên hệ thống` });
+      return sendJson(res, 200, { ok: true, sign });
+    }
+
     // 3. Stats API
     if (req.method === 'GET' && pathname === '/api/stats') {
       const [signs, config] = await Promise.all([db.getAllSigns(), db.getConfig()]);
@@ -163,6 +267,40 @@ const server = http.createServer(async (req, res) => {
         baseUrl
       });
       return sendJson(res, 200, { ok: true, ...result });
+    }
+
+    // 4.5 Lock pre-printed range (so /boc-so skips already-printed codes)
+    if (req.method === 'POST' && pathname === '/api/signs/lock-range') {
+      const body = await readBody(req);
+      if (!body.provinceCode || !body.startNum || !body.endNum) {
+        return sendJson(res, 400, { error: 'Thiếu mã tỉnh hoặc khoảng số' });
+      }
+      const resLock = await db.lockRange({
+        provinceCode: body.provinceCode,
+        startNum: body.startNum,
+        endNum: body.endNum,
+        statusLabel: body.statusLabel || 'Đã giao in',
+        note: body.note || ''
+      });
+      return sendJson(res, 200, { ok: true, ...resLock });
+    }
+
+    // 4.6 Bulk update locations from Excel/CSV import
+    if (req.method === 'POST' && pathname === '/api/signs/bulk-update') {
+      const body = await readBody(req);
+      if (!Array.isArray(body.rows)) {
+        return sendJson(res, 400, { error: 'Dữ liệu không hợp lệ' });
+      }
+      const resBulk = await db.bulkUpdateLocations(body.rows);
+      return sendJson(res, 200, { ok: true, ...resBulk });
+    }
+
+    // 4.7 Revoke mistakenly dispensed sign
+    if (req.method === 'POST' && pathname.endsWith('/revoke') && pathname.startsWith('/api/signs/')) {
+      const code = decodeURIComponent(pathname.slice('/api/signs/'.length, -'/revoke'.length)).trim();
+      const sign = await db.revokeSign(code);
+      if (!sign) return sendJson(res, 404, { error: 'Không tìm thấy mã biển' });
+      return sendJson(res, 200, { ok: true, sign });
     }
 
     // 5. Update sign location metadata

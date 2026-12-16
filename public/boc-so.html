@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bốc số thứ tự Mã QR &amp; Cập nhật vị trí lắp đặt</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #991b1b;
+      --primary-hover: #7f1d1d;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 18px 16px;
+      border-bottom: 4px solid #d97706;
+    }
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .header h1 {
+      margin: 0 0 4px;
+      font-size: 19px;
+    }
+    .header p {
+      margin: 0;
+      font-size: 13px;
+      color: rgba(255,255,255,0.9);
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 10px 14px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: var(--primary);
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 540px) { .row-2 { grid-template-columns: 1fr; } }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 15px;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .prov-status {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+    .prov-status.empty { background: var(--warn-bg); color: var(--warn); }
+    .result-box {
+      border: 2px solid var(--ok);
+      background: #f0fdf4;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .dispensed-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .code-big {
+      font-family: Consolas, monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .msg-err {
+      color: #b91c1c;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .msg-ok {
+      color: var(--ok);
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1>Hệ thống Bốc số thứ tự Mã QR &amp; Báo cáo vị trí</h1>
+      <p>Cấp mã QR tuần tự tự động — chống trùng lặp giữa các đơn vị thi công</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="dispense">1. Bốc số QR mới</button>
+      <button class="tab-btn" data-tab="report">2. Báo cáo vị trí mã ĐÃ IN SẴN</button>
+    </div>
+
+    <section id="tab-dispense">
+      <div class="card">
+        <h2>Bốc mã QR tiếp theo</h2>
+        <form id="dispense-form">
+          <div class="field">
+            <label>Chọn Tỉnh / Thành phố</label>
+            <select id="d-prov" required></select>
+            <div id="prov-avail" class="prov-status">Đang tải...</div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Họ tên người nhận / Đơn vị</label>
+              <input type="text" id="d-name" placeholder="VD: Nguyễn Văn A - Đội 1" required />
+            </div>
+            <div class="field">
+              <label>Số điện thoại liên hệ</label>
+              <input type="text" id="d-phone" placeholder="VD: 0912345678" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Địa điểm lắp đặt dự kiến (bắt buộc)</label>
+            <input type="text" id="d-addr" placeholder="VD: Ngã tư Lê Lợi - Trần Phú, TP..." required minlength="5" />
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Tọa độ GPS (nếu có)</label>
+              <div style="display:flex; gap:6px;">
+                <input type="text" id="d-gps" placeholder="12.6667, 108.0383" />
+                <button type="button" class="btn" onclick="fillGps('d-gps')">Lấy GPS</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Số lượng mã cần bốc cùng lúc</label>
+              <input type="number" id="d-count" value="1" min="1" max="10" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="btn-dispense">
+            Bốc mã QR tiếp theo
+          </button>
+          <div id="d-err" class="msg-err"></div>
+        </form>
+      </div>
+
+      <div id="result-box" class="result-box">
+        <strong style="color:#15803d; font-size:15px;">Đã cấp mã QR thành công! Vui lòng tải file về để in:</strong>
+        <div id="dispensed-items"></div>
+      </div>
+
+      <div class="card">
+        <h2>Tra cứu &amp; Tải lại mã đã bốc gần đây</h2>
+        <p style="margin:0 0 10px; font-size:13px; color:var(--muted);">
+          Nếu lỡ tắt trình duyệt chưa kịp tải file QR, bạn tìm mã vừa bốc ở dưới đây để tải lại (không cần bốc số mới).
+        </p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã biển</th>
+                <th>Người nhận</th>
+                <th>Địa điểm</th>
+                <th>Tải lại file QR</th>
+              </tr>
+            </thead>
+            <tbody id="recent-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-report" style="display:none;">
+      <div class="card">
+        <h2>Cập nhật vị trí cho mã QR ĐÃ IN SẴN trước đó</h2>
+        <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">
+          Dành cho các đơn vị đã in sẵn file QR từ đợt trước và giờ đi dán ngoài thực tế.
+        </p>
+        <form id="report-form">
+          <div class="row-2">
+            <div class="field">
+              <label>Mã biển in trên tem QR (VD: DLK-001, TH-015)</label>
+              <input type="text" id="r-code" placeholder="VD: DLK-001" required />
+            </div>
+            <div class="field">
+              <label>Người báo cáo / SĐT</label>
+              <input type="text" id="r-name" placeholder="VD: Trần Văn B - 098..." />
+            </div>
+          </div>
+          <div class="field">
+            <label>Địa điểm lắp đặt cụ thể</label>
+            <input type="text" id="r-addr" placeholder="VD: Cổng UBND phường..." required minlength="5" />
+          </div>
+          <div class="field">
+            <label>Tọa độ GPS (khuyến khích bấm Lấy GPS tại chỗ dán biển)</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="r-gps" placeholder="12.6667, 108.0383" />
+              <button type="button" class="btn" onclick="fillGps('r-gps')">Lấy GPS hiện tại</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Lưu vị trí lên hệ thống</button>
+          <div id="r-msg"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const lockedProv = (params.get('tinh') || '').trim().toUpperCase();
+    let provincesData = [];
+    let lastClickAt = 0;
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        document.getElementById('tab-dispense').style.display = tab === 'dispense' ? 'block' : 'none';
+        document.getElementById('tab-report').style.display = tab === 'report' ? 'block' : 'none';
+      });
+    });
+
+    async function loadSummary() {
+      const res = await fetch('/api/provinces-summary');
+      const data = await res.json();
+      provincesData = data.provinces || [];
+
+      const sel = document.getElementById('d-prov');
+      const prevVal = sel.value || lockedProv;
+      sel.innerHTML = '';
+      provincesData.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.code;
+        opt.textContent = `${p.code} - ${p.name} (còn ${p.available}/${p.total})`;
+        sel.appendChild(opt);
+      });
+      if (prevVal && provincesData.some(p => p.code === prevVal)) {
+        sel.value = prevVal;
+      }
+      if (lockedProv && provincesData.some(p => p.code === lockedProv)) {
+        sel.value = lockedProv;
+        sel.disabled = true;
+      }
+      updateAvailBadge();
+
+      const tbody = document.getElementById('recent-tbody');
+      tbody.innerHTML = '';
+      const filterProv = lockedProv || sel.value;
+      const list = (data.recentDispensed || []).filter(x => !lockedProv || x.provinceCode === filterProv).slice(0, 20);
+      list.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${item.code}</strong></td>
+          <td>${item.assignedTo || '-'}</td>
+          <td>${item.address || '-'}</td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn" style="padding:4px 8px;font-size:12px;" onclick="downloadPng('${item.code}')">Tải PNG 30x30cm</button>
+            <a class="btn" style="padding:4px 8px;font-size:12px;" href="/api/qr-svg/${item.code}">SVG</a>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updateAvailBadge() {
+      const code = document.getElementById('d-prov').value;
+      const p = provincesData.find(x => x.code === code);
+      const badge = document.getElementById('prov-avail');
+      const btn = document.getElementById('btn-dispense');
+      if (!p) return;
+      if (p.available > 0) {
+        badge.className = 'prov-status';
+        badge.textContent = `Còn lại: ${p.available} / ${p.total} mã chưa bốc`;
+        btn.disabled = false;
+      } else {
+        badge.className = 'prov-status empty';
+        badge.textContent = `Đã hết mã (${p.total}/${p.total}) — Liên hệ quản trị viên để cấp thêm`;
+        btn.disabled = true;
+      }
+    }
+
+    document.getElementById('d-prov').addEventListener('change', updateAvailBadge);
+
+    function fillGps(targetId) {
+      if (!navigator.geolocation) {
+        alert('Trình duyệt không hỗ trợ GPS');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          document.getElementById(targetId).value =
+            `${pos.coords.latitude.toFixed(6)}, ${pos.coords.longitude.toFixed(6)}`;
+        },
+        () => alert('Không lấy được GPS — vui lòng bật định vị hoặc nhập tay địa chỉ.')
+      );
+    }
+
+    async function downloadPng(code) {
+      const res = await fetch(`/api/qr-svg/${encodeURIComponent(code)}`);
+      const svgText = await res.text();
+      const blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1772;
+        canvas.height = 1772;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, 1772, 1772);
+        ctx.drawImage(img, 0, 0, 1772, 1772);
+        URL.revokeObjectURL(url);
+        const a = document.createElement('a');
+        a.download = `${code}_30x30cm.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+      };
+      img.src = url;
+    }
+
+    document.getElementById('dispense-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const now = Date.now();
+      if (now - lastClickAt < 3000) return;
+      lastClickAt = now;
+
+      const prov = document.getElementById('d-prov').value;
+      const addr = document.getElementById('d-addr').value.trim();
+      const count = Number(document.getElementById('d-count').value);
+      if (!confirm(`Xác nhận bốc ${count} mã QR cho tỉnh ${prov} tại "${addr}"?`)) return;
+
+      const errEl = document.getElementById('d-err');
+      errEl.textContent = '';
+      const btn = document.getElementById('btn-dispense');
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/dispense', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            provinceCode: prov,
+            count,
+            assignedTo: document.getElementById('d-name').value.trim(),
+            assignedPhone: document.getElementById('d-phone').value.trim(),
+            address: addr,
+            gps: document.getElementById('d-gps').value.trim()
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errEl.textContent = data.error || 'Có lỗi xảy ra';
+        } else {
+          const box = document.getElementById('result-box');
+          const list = document.getElementById('dispensed-items');
+          list.innerHTML = '';
+          data.dispensed.forEach(s => {
+            const div = document.createElement('div');
+            div.className = 'dispensed-item';
+            div.innerHTML = `
+              <div>
+                <div class="code-big">${s.code}</div>
+                <div style="font-size:12px;color:#475569;">${s.address || ''}</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn" onclick="downloadPng('${s.code}')">Tải PNG 30x30cm</button>
+                <a class="btn" href="/api/qr-svg/${s.code}">Tải SVG 30x30cm</a>
+              </div>
+            `;
+            list.appendChild(div);
+          });
+          box.style.display = 'block';
+          await loadSummary();
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('report-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById('r-msg');
+      msgEl.textContent = '';
+      const res = await fetch('/api/report-location', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          code: document.getElementById('r-code').value.trim().toUpperCase(),
+          assignedTo: document.getElementById('r-name').value.trim(),
+          address: document.getElementById('r-addr').value.trim(),
+          gps: document.getElementById('r-gps').value.trim()
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        msgEl.className = 'msg-err';
+        msgEl.textContent = data.error || 'Có lỗi xảy ra';
+      } else {
+        msgEl.className = 'msg-ok';
+        msgEl.textContent = `Đã cập nhật vị trí cho mã ${data.sign.code} thành công!`;
+      }
+    });
+
+    loadSummary();
+  </script>
+</body>
+</html>

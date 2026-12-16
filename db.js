@@ -52,6 +52,11 @@ async function init() {
     );
   `);
 
+  // Non-destructive column additions for queue dispenser
+  await pool.query(`ALTER TABLE signs ADD COLUMN IF NOT EXISTS assigned_to TEXT DEFAULT ''`);
+  await pool.query(`ALTER TABLE signs ADD COLUMN IF NOT EXISTS assigned_phone TEXT DEFAULT ''`);
+  await pool.query(`ALTER TABLE signs ADD COLUMN IF NOT EXISTS assigned_at TIMESTAMPTZ NULL`);
+
   await pool.query(`
     CREATE TABLE IF NOT EXISTS app_config (
       id INTEGER PRIMARY KEY,
@@ -77,11 +82,6 @@ async function init() {
       payload JSONB NOT NULL
     );
   `);
-
-  // Remove unallocated placeholder rows if present
-  await pool.query(`DELETE FROM signs WHERE province_code IN ('CHUA_CHOT', 'DNA') AND scans = 0`);
-  // Remove reduced HCM signs (HCM-012..050) if un-scanned
-  await pool.query(`DELETE FROM signs WHERE province_code = 'HCM' AND code > 'HCM-011' AND scans = 0`);
 
   // Seed initial signs from data/signs.json without overwriting existing DB records
   const seedSigns = readJson(SIGNS_PATH, []);
@@ -150,6 +150,9 @@ function mapSignRow(r) {
     gps: r.gps || '',
     status: r.status || 'Chưa lắp đặt',
     note: r.note || '',
+    assignedTo: r.assigned_to || '',
+    assignedPhone: r.assigned_phone || '',
+    assignedAt: r.assigned_at ? new Date(r.assigned_at).toISOString() : null,
     scans: Number(r.scans || 0),
     lastScannedAt: r.last_scanned_at ? new Date(r.last_scanned_at).toISOString() : null
   };
@@ -320,6 +323,184 @@ async function saveBackupSnapshot() {
   return payload;
 }
 
+async function dispenseSigns({ provinceCode, count, assignedTo, assignedPhone, address, gps }) {
+  const qty = Math.max(1, Math.min(20, parseInt(count, 10) || 1));
+  const cleanProv = String(provinceCode || '').trim().toUpperCase();
+  const cleanTo = String(assignedTo || '').trim();
+  const cleanPhone = String(assignedPhone || '').trim();
+  const cleanAddr = String(address || '').trim();
+  const cleanGps = String(gps || '').trim();
+
+  if (!pool) {
+    const signs = readJson(SIGNS_PATH, []);
+    const avail = signs
+      .filter((s) => s.provinceCode === cleanProv && (s.status === 'Chưa lắp đặt' || !s.status))
+      .sort((a, b) => a.code.localeCompare(b.code))
+      .slice(0, qty);
+    if (avail.length === 0) return { dispensed: [], remaining: 0 };
+    const now = new Date().toISOString();
+    for (const s of avail) {
+      s.status = 'Đã bốc số';
+      s.assignedTo = cleanTo;
+      s.assignedPhone = cleanPhone;
+      s.assignedAt = now;
+      if (cleanAddr) s.address = cleanAddr;
+      if (cleanGps) s.gps = cleanGps;
+    }
+    writeJson(SIGNS_PATH, signs);
+    const remaining = signs.filter((s) => s.provinceCode === cleanProv && s.status === 'Chưa lắp đặt').length;
+    return { dispensed: avail, remaining };
+  }
+
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const sel = await client.query(
+      `SELECT code FROM signs
+       WHERE province_code = $1 AND status = 'Chưa lắp đặt'
+       ORDER BY code ASC
+       LIMIT $2
+       FOR UPDATE SKIP LOCKED`,
+      [cleanProv, qty]
+    );
+    if (sel.rows.length === 0) {
+      await client.query('COMMIT');
+      return { dispensed: [], remaining: 0 };
+    }
+    const codes = sel.rows.map((r) => r.code);
+    const upd = await client.query(
+      `UPDATE signs
+       SET status = 'Đã bốc số',
+           assigned_to = $2,
+           assigned_phone = $3,
+           assigned_at = NOW(),
+           address = CASE WHEN $4 <> '' THEN $4 ELSE address END,
+           gps = CASE WHEN $5 <> '' THEN $5 ELSE gps END
+       WHERE code = ANY($1::text[])
+       RETURNING *`,
+      [codes, cleanTo, cleanPhone, cleanAddr, cleanGps]
+    );
+    const remRes = await client.query(
+      `SELECT COUNT(*)::int AS cnt FROM signs WHERE province_code = $1 AND status = 'Chưa lắp đặt'`,
+      [cleanProv]
+    );
+    await client.query('COMMIT');
+    const dispensed = upd.rows.map(mapSignRow).sort((a, b) => a.code.localeCompare(b.code));
+    return { dispensed, remaining: remRes.rows[0].cnt };
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
+async function lockRange({ provinceCode, startNum, endNum, statusLabel, note }) {
+  const cleanProv = String(provinceCode || '').trim().toUpperCase();
+  const sNum = Math.max(1, parseInt(startNum, 10) || 1);
+  const eNum = Math.max(sNum, parseInt(endNum, 10) || sNum);
+  const label = statusLabel || 'Đã giao in';
+  const codes = [];
+  for (let i = sNum; i <= eNum; i++) {
+    codes.push(`${cleanProv}-${String(i).padStart(3, '0')}`);
+  }
+  if (!pool) {
+    const signs = readJson(SIGNS_PATH, []);
+    let updated = 0;
+    for (const s of signs) {
+      if (codes.includes(s.code) && s.status === 'Chưa lắp đặt') {
+        s.status = label;
+        if (note) s.note = note;
+        updated++;
+      }
+    }
+    writeJson(SIGNS_PATH, signs);
+    return { updated };
+  }
+  const res = await pool.query(
+    `UPDATE signs
+     SET status = $2,
+         note = CASE WHEN $3 <> '' THEN $3 ELSE note END
+     WHERE code = ANY($1::text[]) AND status = 'Chưa lắp đặt'`,
+    [codes, label, String(note || '')]
+  );
+  return { updated: res.rowCount };
+}
+
+async function revokeSign(code) {
+  if (!pool) {
+    const signs = readJson(SIGNS_PATH, []);
+    const s = signs.find((x) => x.code === code);
+    if (!s) return null;
+    s.status = 'Chưa lắp đặt';
+    s.assignedTo = '';
+    s.assignedPhone = '';
+    s.assignedAt = null;
+    writeJson(SIGNS_PATH, signs);
+    return s;
+  }
+  const res = await pool.query(
+    `UPDATE signs
+     SET status = 'Chưa lắp đặt', assigned_to = '', assigned_phone = '', assigned_at = NULL
+     WHERE code = $1
+     RETURNING *`,
+    [code]
+  );
+  return res.rows[0] ? mapSignRow(res.rows[0]) : null;
+}
+
+async function bulkUpdateLocations(rows) {
+  if (!Array.isArray(rows) || rows.length === 0) return { updated: 0 };
+  if (!pool) {
+    const signs = readJson(SIGNS_PATH, []);
+    const byCode = new Map(signs.map((s) => [s.code, s]));
+    let updated = 0;
+    for (const r of rows) {
+      const s = byCode.get(String(r.code || '').trim().toUpperCase());
+      if (!s) continue;
+      if (r.address && String(r.address).trim()) s.address = String(r.address).trim();
+      if (r.gps && String(r.gps).trim()) s.gps = String(r.gps).trim();
+      if (r.status && String(r.status).trim()) s.status = String(r.status).trim();
+      if (r.note && String(r.note).trim()) s.note = String(r.note).trim();
+      updated++;
+    }
+    writeJson(SIGNS_PATH, signs);
+    return { updated };
+  }
+  let updated = 0;
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    for (const r of rows) {
+      const code = String(r.code || '').trim().toUpperCase();
+      if (!code) continue;
+      const res = await client.query(
+        `UPDATE signs
+         SET address = CASE WHEN $2 <> '' THEN $2 ELSE address END,
+             gps = CASE WHEN $3 <> '' THEN $3 ELSE gps END,
+             status = CASE WHEN $4 <> '' THEN $4 ELSE status END,
+             note = CASE WHEN $5 <> '' THEN $5 ELSE note END
+         WHERE code = $1`,
+        [
+          code,
+          String(r.address || '').trim(),
+          String(r.gps || '').trim(),
+          String(r.status || '').trim(),
+          String(r.note || '').trim()
+        ]
+      );
+      updated += res.rowCount;
+    }
+    await client.query('COMMIT');
+    return { updated };
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
 module.exports = {
   init,
   isPostgres: () => Boolean(pool),
@@ -329,5 +510,9 @@ module.exports = {
   recordScan,
   updateSign,
   addSignsBatch,
+  dispenseSigns,
+  lockRange,
+  revokeSign,
+  bulkUpdateLocations,
   saveBackupSnapshot
 };
