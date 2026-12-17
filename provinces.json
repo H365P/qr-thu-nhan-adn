@@ -4,7 +4,7 @@
   "allocations": [
     { "code": "DLK", "name": "Đắk Lắk", "count": 30 },
     { "code": "TN", "name": "Thái Nguyên", "count": 20 },
-    { "code": "TH", "name": "Thanh Hóa", "count": 100 },
+    { "code": "TH", "name": "Thanh Hóa", "count": 110 },
     { "code": "BN", "name": "Bắc Ninh", "count": 93 },
     { "code": "LD", "name": "Lâm Đồng", "count": 10 },
     { "code": "HN", "name": "TP. Hà Nội", "count": 30 },
