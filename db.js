@@ -56,6 +56,7 @@ async function init() {
   await pool.query(`ALTER TABLE signs ADD COLUMN IF NOT EXISTS assigned_to TEXT DEFAULT ''`);
   await pool.query(`ALTER TABLE signs ADD COLUMN IF NOT EXISTS assigned_phone TEXT DEFAULT ''`);
   await pool.query(`ALTER TABLE signs ADD COLUMN IF NOT EXISTS assigned_at TIMESTAMPTZ NULL`);
+  await pool.query(`ALTER TABLE signs ADD COLUMN IF NOT EXISTS commune TEXT DEFAULT ''`);
 
   await pool.query(`
     CREATE TABLE IF NOT EXISTS app_config (
@@ -147,6 +148,7 @@ function mapSignRow(r) {
     provinceName: r.province_name,
     url: r.url,
     address: r.address || '',
+    commune: r.commune || '',
     gps: r.gps || '',
     status: r.status || 'Chưa lắp đặt',
     note: r.note || '',
@@ -222,6 +224,7 @@ async function updateSign(code, fields) {
     const sign = signs.find((s) => s.code === code);
     if (!sign) return null;
     if (typeof fields.address === 'string') sign.address = fields.address;
+    if (typeof fields.commune === 'string') sign.commune = fields.commune;
     if (typeof fields.gps === 'string') sign.gps = fields.gps;
     if (typeof fields.status === 'string') sign.status = fields.status;
     if (typeof fields.note === 'string') sign.note = fields.note;
@@ -234,13 +237,14 @@ async function updateSign(code, fields) {
   const old = mapSignRow(cur.rows[0]);
   const next = {
     address: typeof fields.address === 'string' ? fields.address : old.address,
+    commune: typeof fields.commune === 'string' ? fields.commune : old.commune,
     gps: typeof fields.gps === 'string' ? fields.gps : old.gps,
     status: typeof fields.status === 'string' ? fields.status : old.status,
     note: typeof fields.note === 'string' ? fields.note : old.note
   };
   const res = await pool.query(
-    `UPDATE signs SET address = $2, gps = $3, status = $4, note = $5 WHERE code = $1 RETURNING *`,
-    [code, next.address, next.gps, next.status, next.note]
+    `UPDATE signs SET address = $2, commune = $3, gps = $4, status = $5, note = $6 WHERE code = $1 RETURNING *`,
+    [code, next.address, next.commune, next.gps, next.status, next.note]
   );
   return mapSignRow(res.rows[0]);
 }
@@ -323,11 +327,12 @@ async function saveBackupSnapshot() {
   return payload;
 }
 
-async function dispenseSigns({ provinceCode, count, assignedTo, assignedPhone, address, gps }) {
+async function dispenseSigns({ provinceCode, count, assignedTo, assignedPhone, commune, address, gps }) {
   const qty = Math.max(1, Math.min(20, parseInt(count, 10) || 1));
   const cleanProv = String(provinceCode || '').trim().toUpperCase();
   const cleanTo = String(assignedTo || '').trim();
   const cleanPhone = String(assignedPhone || '').trim();
+  const cleanCommune = String(commune || '').trim();
   const cleanAddr = String(address || '').trim();
   const cleanGps = String(gps || '').trim();
 
@@ -344,6 +349,7 @@ async function dispenseSigns({ provinceCode, count, assignedTo, assignedPhone, a
       s.assignedTo = cleanTo;
       s.assignedPhone = cleanPhone;
       s.assignedAt = now;
+      if (cleanCommune) s.commune = cleanCommune;
       if (cleanAddr) s.address = cleanAddr;
       if (cleanGps) s.gps = cleanGps;
     }
@@ -374,11 +380,12 @@ async function dispenseSigns({ provinceCode, count, assignedTo, assignedPhone, a
            assigned_to = $2,
            assigned_phone = $3,
            assigned_at = NOW(),
-           address = CASE WHEN $4 <> '' THEN $4 ELSE address END,
-           gps = CASE WHEN $5 <> '' THEN $5 ELSE gps END
+           commune = CASE WHEN $4 <> '' THEN $4 ELSE commune END,
+           address = CASE WHEN $5 <> '' THEN $5 ELSE address END,
+           gps = CASE WHEN $6 <> '' THEN $6 ELSE gps END
        WHERE code = ANY($1::text[])
        RETURNING *`,
-      [codes, cleanTo, cleanPhone, cleanAddr, cleanGps]
+      [codes, cleanTo, cleanPhone, cleanCommune, cleanAddr, cleanGps]
     );
     const remRes = await client.query(
       `SELECT COUNT(*)::int AS cnt FROM signs WHERE province_code = $1 AND status = 'Chưa lắp đặt'`,
@@ -458,6 +465,7 @@ async function bulkUpdateLocations(rows) {
     for (const r of rows) {
       const s = byCode.get(String(r.code || '').trim().toUpperCase());
       if (!s) continue;
+      if (r.commune && String(r.commune).trim()) s.commune = String(r.commune).trim();
       if (r.address && String(r.address).trim()) s.address = String(r.address).trim();
       if (r.gps && String(r.gps).trim()) s.gps = String(r.gps).trim();
       if (r.status && String(r.status).trim()) s.status = String(r.status).trim();
@@ -476,13 +484,15 @@ async function bulkUpdateLocations(rows) {
       if (!code) continue;
       const res = await client.query(
         `UPDATE signs
-         SET address = CASE WHEN $2 <> '' THEN $2 ELSE address END,
-             gps = CASE WHEN $3 <> '' THEN $3 ELSE gps END,
-             status = CASE WHEN $4 <> '' THEN $4 ELSE status END,
-             note = CASE WHEN $5 <> '' THEN $5 ELSE note END
+         SET commune = CASE WHEN $2 <> '' THEN $2 ELSE commune END,
+             address = CASE WHEN $3 <> '' THEN $3 ELSE address END,
+             gps = CASE WHEN $4 <> '' THEN $4 ELSE gps END,
+             status = CASE WHEN $5 <> '' THEN $5 ELSE status END,
+             note = CASE WHEN $6 <> '' THEN $6 ELSE note END
          WHERE code = $1`,
         [
           code,
+          String(r.commune || '').trim(),
           String(r.address || '').trim(),
           String(r.gps || '').trim(),
           String(r.status || '').trim(),
@@ -501,6 +511,115 @@ async function bulkUpdateLocations(rows) {
   }
 }
 
+async function createAdditionalSignsAtomic({ provinceCode, provinceName, count, assignedTo, assignedPhone, commune, address, gps, baseUrl }) {
+  const cleanCode = String(provinceCode || '').trim().toUpperCase();
+  const cleanName = String(provinceName || '').trim();
+  const qty = Math.max(1, Math.min(100, parseInt(count, 10) || 1));
+  const cleanTo = String(assignedTo || '').trim();
+  const cleanPhone = String(assignedPhone || '').trim();
+  const cleanCommune = String(commune || '').trim();
+  const cleanAddr = String(address || '').trim();
+  const cleanGps = String(gps || '').trim();
+  const base = (baseUrl || 'https://qr-thu-nhan-adn.onrender.com/q').replace(/\/$/, '');
+  const initialStatus = cleanAddr ? 'Đã lắp đặt' : 'Đã cấp - Chờ địa chỉ';
+
+  if (!pool) {
+    const signs = readJson(SIGNS_PATH, []);
+    let maxNum = 0;
+    let resolvedName = cleanName;
+    for (const s of signs) {
+      if (s.provinceCode === cleanCode) {
+        if (!resolvedName && s.provinceName) resolvedName = s.provinceName;
+        const m = String(s.code).match(/-(\d+)$/);
+        if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
+      }
+    }
+    const created = [];
+    const now = new Date().toISOString();
+    for (let i = 1; i <= qty; i++) {
+      const n = maxNum + i;
+      const code = `${cleanCode}-${String(n).padStart(3, '0')}`;
+      const row = {
+        code,
+        provinceCode: cleanCode,
+        provinceName: resolvedName || cleanCode,
+        url: `${base}/${code}`,
+        commune: cleanCommune,
+        address: cleanAddr,
+        gps: cleanGps,
+        status: initialStatus,
+        note: '',
+        assignedTo: cleanTo,
+        assignedPhone: cleanPhone,
+        assignedAt: now,
+        scans: 0,
+        lastScannedAt: null
+      };
+      signs.push(row);
+      created.push(row);
+    }
+    writeJson(SIGNS_PATH, signs);
+    return { created, startNumber: maxNum + 1, endNumber: maxNum + qty };
+  }
+
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [cleanCode]);
+    const maxRes = await client.query(
+      `SELECT
+         COALESCE(MAX(NULLIF(regexp_replace(split_part(code, '-', 2), '[^0-9]', '', 'g'), '')::int), 0) AS max_num,
+         MAX(province_name) AS prov_name
+       FROM signs
+       WHERE province_code = $1`,
+      [cleanCode]
+    );
+    const maxNum = Number(maxRes.rows[0]?.max_num || 0);
+    const resolvedName = cleanName || maxRes.rows[0]?.prov_name || cleanCode;
+    const created = [];
+
+    for (let i = 1; i <= qty; i++) {
+      const n = maxNum + i;
+      const code = `${cleanCode}-${String(n).padStart(3, '0')}`;
+      const url = `${base}/${code}`;
+      const ins = await client.query(
+        `INSERT INTO signs (code, province_code, province_name, url, commune, address, gps, status, note, assigned_to, assigned_phone, assigned_at, scans)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, '', $9, $10, NOW(), 0)
+         RETURNING *`,
+        [code, cleanCode, resolvedName, url, cleanCommune, cleanAddr, cleanGps, initialStatus, cleanTo, cleanPhone]
+      );
+      created.push(mapSignRow(ins.rows[0]));
+    }
+    await client.query('COMMIT');
+    return { created, startNumber: maxNum + 1, endNumber: maxNum + qty };
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
+async function getSignsByRange({ provinceCode, startNum, endNum }) {
+  const cleanCode = String(provinceCode || '').trim().toUpperCase();
+  const sNum = Math.max(1, parseInt(startNum, 10) || 1);
+  const eNum = Math.max(sNum, parseInt(endNum, 10) || sNum);
+  const wanted = [];
+  for (let i = sNum; i <= eNum; i++) {
+    wanted.push(`${cleanCode}-${String(i).padStart(3, '0')}`);
+  }
+  if (!pool) {
+    const signs = readJson(SIGNS_PATH, []);
+    const byCode = new Map(signs.map((s) => [s.code, s]));
+    return wanted.map((c) => byCode.get(c)).filter(Boolean);
+  }
+  const res = await pool.query(
+    `SELECT * FROM signs WHERE code = ANY($1::text[]) ORDER BY code ASC`,
+    [wanted]
+  );
+  return res.rows.map(mapSignRow);
+}
+
 module.exports = {
   init,
   isPostgres: () => Boolean(pool),
@@ -514,5 +633,7 @@ module.exports = {
   lockRange,
   revokeSign,
   bulkUpdateLocations,
+  createAdditionalSignsAtomic,
+  getSignsByRange,
   saveBackupSnapshot
 };

@@ -4,6 +4,15 @@ const path = require('path');
 const os = require('os');
 const QRCode = require('qrcode');
 const db = require('./db');
+const { generateQrPdfBuffer } = require('./pdf_gen');
+const { generateReportXlsxBuffer, generateProvinceTemplateBuffer, parseUploadedXlsx } = require('./xlsx_gen');
+
+const C06_PIN = process.env.C06_PIN || 'C06ADN';
+
+function isValidPin(req, body) {
+  const provided = String((body && body.pin) || req.headers['x-c06-pin'] || '').trim();
+  return provided === C06_PIN;
+}
 
 function getLanIp() {
   const nets = os.networkInterfaces();
@@ -23,6 +32,8 @@ const ROOT = __dirname;
 const GUIDE_HTML_PATH = path.join(ROOT, 'public', 'guide.html');
 const ADMIN_HTML_PATH = path.join(ROOT, 'public', 'admin.html');
 const BOC_SO_HTML_PATH = path.join(ROOT, 'public', 'boc-so.html');
+const C06_HTML_PATH = path.join(ROOT, 'public', 'c06.html');
+const BAO_CAO_HTML_PATH = path.join(ROOT, 'public', 'bao-cao.html');
 const MEDIA_DIR = path.join(ROOT, 'public', 'media');
 const MIME_TYPES = {
   '.jpg': 'image/jpeg',
@@ -46,7 +57,7 @@ function readBody(req) {
     let raw = '';
     req.on('data', (chunk) => {
       raw += chunk;
-      if (raw.length > 1e6) req.destroy();
+      if (raw.length > 10 * 1024 * 1024) req.destroy();
     });
     req.on('end', () => {
       try {
@@ -141,6 +152,86 @@ const server = http.createServer(async (req, res) => {
       return res.end(html);
     }
 
+    // 2.5a Self-service C06 Portal (/c06) & 3-level Report (/bao-cao)
+    if (req.method === 'GET' && pathname === '/c06') {
+      const html = fs.readFileSync(C06_HTML_PATH, 'utf8');
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      return res.end(html);
+    }
+
+    if (req.method === 'GET' && pathname === '/bao-cao') {
+      const html = fs.readFileSync(BAO_CAO_HTML_PATH, 'utf8');
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      return res.end(html);
+    }
+
+    // 2.5b On-demand 30x30cm Vector PDF for single sign
+    if (req.method === 'GET' && pathname.startsWith('/api/qr-pdf/')) {
+      const code = decodeURIComponent(pathname.slice('/api/qr-pdf/'.length)).replace(/\.pdf$/i, '').trim().toUpperCase();
+      if (!code) return sendJson(res, 400, { error: 'Thiếu mã biển' });
+      const hostHeader = req.headers.host || `localhost:${PORT}`;
+      const proto = req.headers['x-forwarded-proto'] || (hostHeader.includes('onrender.com') || hostHeader.includes('trycloudflare.com') ? 'https' : 'http');
+      const baseUrl = `${proto}://${hostHeader}/q`;
+      const pdfBuf = await generateQrPdfBuffer([{ code, url: `${baseUrl}/${code}` }], baseUrl);
+      res.writeHead(200, {
+        'Content-Type': 'application/pdf',
+        'Content-Length': pdfBuf.length,
+        'Content-Disposition': `attachment; filename="QR_${code}_30x30cm.pdf"`
+      });
+      return res.end(pdfBuf);
+    }
+
+    // 2.5c On-demand 30x30cm Vector PDF for a province range
+    if (req.method === 'GET' && pathname === '/api/qr-pdf-range') {
+      const province = (urlObj.searchParams.get('province') || '').trim().toUpperCase();
+      const start = parseInt(urlObj.searchParams.get('start') || '1', 10);
+      const end = parseInt(urlObj.searchParams.get('end') || String(start), 10);
+      if (!province) return sendJson(res, 400, { error: 'Thiếu mã tỉnh' });
+      const signs = await db.getSignsByRange({ provinceCode: province, startNum: start, endNum: end });
+      if (signs.length === 0) return sendJson(res, 404, { error: 'Không tìm thấy mã biển trong khoảng này' });
+      const hostHeader = req.headers.host || `localhost:${PORT}`;
+      const proto = req.headers['x-forwarded-proto'] || (hostHeader.includes('onrender.com') || hostHeader.includes('trycloudflare.com') ? 'https' : 'http');
+      const baseUrl = `${proto}://${hostHeader}/q`;
+      const pdfBuf = await generateQrPdfBuffer(signs, baseUrl);
+      const sPad = String(start).padStart(3, '0');
+      const ePad = String(end).padStart(3, '0');
+      res.writeHead(200, {
+        'Content-Type': 'application/pdf',
+        'Content-Length': pdfBuf.length,
+        'Content-Disposition': `attachment; filename="QR_${province}_${sPad}-${ePad}_30x30cm.pdf"`
+      });
+      return res.end(pdfBuf);
+    }
+
+    // 2.5d Export 2-sheet Excel report (.xlsx)
+    if (req.method === 'GET' && pathname === '/api/report.xlsx') {
+      const signs = await db.getAllSigns();
+      const hostHeader = req.headers.host || `localhost:${PORT}`;
+      const proto = req.headers['x-forwarded-proto'] || (hostHeader.includes('onrender.com') || hostHeader.includes('trycloudflare.com') ? 'https' : 'http');
+      const buf = generateReportXlsxBuffer(signs, `${proto}://${hostHeader}`);
+      res.writeHead(200, {
+        'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'Content-Length': buf.length,
+        'Content-Disposition': 'attachment; filename="Bao_cao_tong_hop_QR_C06.xlsx"'
+      });
+      return res.end(buf);
+    }
+
+    // 2.5e Export Excel location template for a province (or all)
+    if (req.method === 'GET' && pathname === '/api/template.xlsx') {
+      const province = (urlObj.searchParams.get('province') || '').trim().toUpperCase();
+      let signs = await db.getAllSigns();
+      if (province) signs = signs.filter((s) => s.provinceCode === province);
+      const buf = generateProvinceTemplateBuffer(signs);
+      const fname = province ? `Mau_vi_tri_${province}.xlsx` : 'Mau_vi_tri_toan_quoc.xlsx';
+      res.writeHead(200, {
+        'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'Content-Length': buf.length,
+        'Content-Disposition': `attachment; filename="${fname}"`
+      });
+      return res.end(buf);
+    }
+
     // 2.6 On-demand 30x30cm SVG QR for any code
     if (req.method === 'GET' && pathname.startsWith('/api/qr-svg/')) {
       const code = decodeURIComponent(pathname.slice('/api/qr-svg/'.length)).replace(/\.svg$/i, '').trim().toUpperCase();
@@ -228,6 +319,7 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 400, { error: 'Vui lòng nhập Mã biển và Địa điểm lắp đặt' });
       }
       const sign = await db.updateSign(code, {
+        commune: typeof body.commune === 'string' ? body.commune.trim() : undefined,
         address: String(body.address).trim(),
         gps: String(body.gps || '').trim(),
         status: 'Đã lắp đặt',
@@ -235,6 +327,73 @@ const server = http.createServer(async (req, res) => {
       });
       if (!sign) return sendJson(res, 404, { error: `Không tìm thấy mã biển ${code} trên hệ thống` });
       return sendJson(res, 200, { ok: true, sign });
+    }
+
+    // 2.10 C06 Self-service: Atomic additional batch creation (PIN protected)
+    if (req.method === 'POST' && pathname === '/api/c06/create-batch') {
+      const body = await readBody(req);
+      if (!isValidPin(req, body)) {
+        return sendJson(res, 401, { error: 'Mã truy cập nội bộ (PIN) không đúng' });
+      }
+      if (!body.provinceCode || !body.count) {
+        return sendJson(res, 400, { error: 'Thiếu mã tỉnh hoặc số lượng cần tạo' });
+      }
+      const hostHeader = req.headers.host || `localhost:${PORT}`;
+      const proto = req.headers['x-forwarded-proto'] || (hostHeader.includes('onrender.com') || hostHeader.includes('trycloudflare.com') ? 'https' : 'http');
+      const baseUrl = `${proto}://${hostHeader}/q`;
+      const result = await db.createAdditionalSignsAtomic({
+        provinceCode: body.provinceCode,
+        provinceName: body.provinceName || '',
+        count: body.count,
+        assignedTo: body.assignedTo || '',
+        assignedPhone: body.assignedPhone || '',
+        commune: body.commune || '',
+        address: body.address || '',
+        gps: body.gps || '',
+        baseUrl
+      });
+      const prov = String(body.provinceCode).trim().toUpperCase();
+      const pdfUrl = `/api/qr-pdf-range?province=${encodeURIComponent(prov)}&start=${result.startNumber}&end=${result.endNumber}`;
+      return sendJson(res, 200, { ok: true, ...result, pdfUrl });
+    }
+
+    // 2.11 C06 Self-service: Single sign location update (PIN protected)
+    if (req.method === 'POST' && pathname === '/api/c06/report-location') {
+      const body = await readBody(req);
+      if (!isValidPin(req, body)) {
+        return sendJson(res, 401, { error: 'Mã truy cập nội bộ (PIN) không đúng' });
+      }
+      const code = String(body.code || '').trim().toUpperCase();
+      if (!code || (!body.address && !body.commune)) {
+        return sendJson(res, 400, { error: 'Vui lòng nhập Mã biển và Công an xã/phường hoặc Địa chỉ cụ thể' });
+      }
+      const sign = await db.updateSign(code, {
+        commune: typeof body.commune === 'string' ? body.commune.trim() : undefined,
+        address: typeof body.address === 'string' ? body.address.trim() : undefined,
+        gps: typeof body.gps === 'string' ? body.gps.trim() : undefined,
+        status: 'Đã lắp đặt',
+        note: body.assignedTo ? `Cập nhật bởi: ${body.assignedTo} (${body.assignedPhone || ''})` : undefined
+      });
+      if (!sign) return sendJson(res, 404, { error: `Không tìm thấy mã biển ${code} trên hệ thống` });
+      return sendJson(res, 200, { ok: true, sign });
+    }
+
+    // 2.12 C06 Self-service: Import .xlsx / .csv base64 (PIN protected)
+    if (req.method === 'POST' && pathname === '/api/c06/import-xlsx') {
+      const body = await readBody(req);
+      if (!isValidPin(req, body)) {
+        return sendJson(res, 401, { error: 'Mã truy cập nội bộ (PIN) không đúng' });
+      }
+      if (!body.fileBase64) {
+        return sendJson(res, 400, { error: 'Thiếu dữ liệu file Excel' });
+      }
+      const buffer = Buffer.from(String(body.fileBase64), 'base64');
+      const rows = parseUploadedXlsx(buffer);
+      if (rows.length === 0) {
+        return sendJson(res, 400, { error: 'Không đọc được dòng dữ liệu hợp lệ nào trong file Excel' });
+      }
+      const result = await db.bulkUpdateLocations(rows);
+      return sendJson(res, 200, { ok: true, parsed: rows.length, ...result });
     }
 
     // 3. Stats API

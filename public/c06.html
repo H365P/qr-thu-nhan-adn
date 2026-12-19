@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Tự Phục Vụ C06 — Cấp Mã QR &amp; Cập Nhật Vị Trí</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #991b1b;
+      --primary-hover: #7f1d1d;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 16px 20px;
+      border-bottom: 4px solid #d97706;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .header h1 { margin: 0 0 4px; font-size: 18px; }
+    .header p { margin: 0; font-size: 13px; color: rgba(255,255,255,0.9); }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 16px 20px 40px; }
+    .pin-bar {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pin-bar input {
+      width: 170px;
+      padding: 7px 10px;
+      border: 1px solid #d97706;
+      border-radius: 6px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 10px 14px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 16px; color: var(--primary); }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px; }
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .row-2 { grid-template-columns: 1fr; } }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .result-box {
+      border: 2px solid var(--ok);
+      background: #f0fdf4;
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 14px;
+      display: none;
+    }
+    .msg-err { color: #b91c1c; font-weight: 600; margin-top: 8px; }
+    .msg-ok { color: var(--ok); font-weight: 600; margin-top: 8px; }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div>
+        <h1>Cổng Tự Phục Vụ C06 — Cấp Mã QR &amp; Cập Nhật Vị Trí</h1>
+        <p>Tự tạo mã nối tiếp • Tải PDF Vector 30×30cm • Cập nhật vị trí hiện trường / Excel</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="/bao-cao">Xem Báo cáo 3 cấp</a>
+        <a class="btn" href="/api/report.xlsx">Tải Excel Báo cáo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="pin-bar">
+      <div>
+        <strong>Mã truy cập nội bộ C06:</strong>
+        <span style="font-size:12.5px;color:#78350f;">Bắt buộc khi tạo mã mới hoặc cập nhật vị trí</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input type="password" id="c06-pin" placeholder="Nhập mã PIN" />
+        <button type="button" class="btn" onclick="savePin()">Lưu PIN</button>
+        <span id="pin-status" class="pill" style="display:none;">Đã lưu</span>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="create">1. Tạo thêm mã mới &amp; Tải PDF</button>
+      <button class="tab-btn" data-tab="redownload">2. Tải PDF mã đã có</button>
+      <button class="tab-btn" data-tab="location">3. Cập nhật vị trí 1 biển</button>
+      <button class="tab-btn" data-tab="excel">4. Nhập hàng loạt từ Excel (.xlsx)</button>
+    </div>
+
+    <section id="tab-create" class="card">
+      <h2>Tạo thêm mã QR nối tiếp &amp; Tải PDF Vector 30×30 cm</h2>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:13px;">
+        Hệ thống tự động đánh số nối tiếp từ mã lớn nhất hiện có của tỉnh, không bao giờ trùng dù nhiều người thao tác cùng lúc.
+      </p>
+      <form id="create-form">
+        <div class="row-2">
+          <div class="field">
+            <label>Chọn Tỉnh / Thành phố</label>
+            <select id="c-prov" required></select>
+          </div>
+          <div class="field">
+            <label>Số lượng mã cần tạo thêm (1 – 100)</label>
+            <input type="number" id="c-count" value="10" min="1" max="100" required />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Họ tên cán bộ phụ trách</label>
+            <input type="text" id="c-name" placeholder="VD: Nguyễn Văn A" required />
+          </div>
+          <div class="field">
+            <label>Số điện thoại liên hệ</label>
+            <input type="text" id="c-phone" placeholder="VD: 0912345678" required />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Tên Công an xã/phường (để trống nếu chưa phân bổ)</label>
+            <input type="text" id="c-commune" placeholder="VD: Công an phường Tân Lợi" />
+          </div>
+          <div class="field">
+            <label>Địa chỉ cụ thể (để trống nếu chưa lắp đặt)</label>
+            <input type="text" id="c-addr" placeholder="VD: Ngã tư..." />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="btn-create">Tạo mã nối tiếp &amp; Chuẩn bị PDF 30×30 cm</button>
+        <div id="c-err" class="msg-err"></div>
+      </form>
+
+      <div id="create-result" class="result-box">
+        <div id="create-summary" style="font-weight:700;color:#15803d;margin-bottom:10px;"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a id="create-pdf-link" class="btn btn-primary" href="#">Tải PDF gộp 30×30 cm (để in)</a>
+          <a id="create-tpl-link" class="btn" href="#">Tải file Excel mẫu của tỉnh (để điền địa chỉ sau)</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-redownload" class="card" style="display:none;">
+      <h2>Tải lại file PDF Vector 30×30 cm cho các mã đã có</h2>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:13px;">
+        Chọn Tỉnh và khoảng số cần in (VD: Từ 1 đến 15 để in gộp, hoặc Từ 15 đến 15 để tải riêng 1 mã).
+      </p>
+      <div class="row-2">
+        <div class="field">
+          <label>Chọn Tỉnh / Thành phố</label>
+          <select id="r-prov"></select>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Từ số</label>
+            <input type="number" id="r-start" value="1" min="1" />
+          </div>
+          <div class="field">
+            <label>Đến số</label>
+            <input type="number" id="r-end" value="10" min="1" />
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" onclick="downloadRangePdf()">Tải PDF Vector 30×30 cm</button>
+        <button type="button" class="btn" onclick="downloadProvTemplate()">Tải file Excel mẫu của tỉnh này</button>
+      </div>
+    </section>
+
+    <section id="tab-location" class="card" style="display:none;">
+      <h2>Cập nhật vị trí lắp đặt cho 1 mã biển</h2>
+      <form id="loc-form">
+        <div class="row-2">
+          <div class="field">
+            <label>Mã biển (VD: TH-101, DLK-001)</label>
+            <input type="text" id="l-code" placeholder="VD: TH-101" required />
+          </div>
+          <div class="field">
+            <label>Tên Công an xã/phường</label>
+            <input type="text" id="l-commune" placeholder="VD: Công an xã Quảng Xương" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Địa chỉ lắp đặt cụ thể</label>
+          <input type="text" id="l-addr" placeholder="VD: Cổng UBND xã / Ngã tư..." required />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Tọa độ GPS</label>
+            <div style="display:flex;gap:6px;">
+              <input type="text" id="l-gps" placeholder="19.8067, 105.7852" />
+              <button type="button" class="btn" onclick="fillGps('l-gps')">Lấy GPS hiện tại</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Người cập nhật / SĐT</label>
+            <input type="text" id="l-who" placeholder="VD: Đồng chí B - 098..." />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Lưu vị trí lên hệ thống</button>
+        <div id="l-msg"></div>
+      </form>
+    </section>
+
+    <section id="tab-excel" class="card" style="display:none;">
+      <h2>Nhập địa chỉ hàng loạt từ file Excel (.xlsx / .csv)</h2>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:13px;">
+        Bước 1: Tải file Excel mẫu của tỉnh → điền cột <strong>Công an xã/phường</strong> và <strong>Địa chỉ cụ thể</strong> → Bước 2: Chọn file tải lên đây. Hệ thống chỉ cập nhật các dòng có dữ liệu, <strong>giữ nguyên 100% lượt quét</strong>.
+      </p>
+      <div class="row-2" style="align-items:end;margin-bottom:14px;">
+        <div class="field" style="margin-bottom:0;">
+          <label>Tải file Excel mẫu theo tỉnh</label>
+          <select id="x-prov"></select>
+        </div>
+        <div>
+          <button type="button" class="btn" onclick="downloadExcelTemplate()">Tải file Excel mẫu (.xlsx)</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Chọn file Excel (.xlsx hoặc .csv) đã điền địa chỉ</label>
+        <input type="file" id="x-file" accept=".xlsx,.xls,.csv" />
+      </div>
+      <button type="button" class="btn btn-primary" onclick="uploadXlsx()">Tải lên &amp; Cập nhật hàng loạt</button>
+      <div id="x-msg"></div>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const pinInput = document.getElementById('c06-pin');
+    pinInput.value = localStorage.getItem('c06_pin') || '';
+
+    function savePin() {
+      localStorage.setItem('c06_pin', pinInput.value.trim());
+      const st = document.getElementById('pin-status');
+      st.style.display = 'inline-block';
+      setTimeout(() => { st.style.display = 'none'; }, 2000);
+    }
+
+    function getPin() {
+      const v = pinInput.value.trim();
+      if (v) localStorage.setItem('c06_pin', v);
+      return v;
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      ['create', 'redownload', 'location', 'excel'].forEach(t => {
+        document.getElementById('tab-' + t).style.display = t === tab ? 'block' : 'none';
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    if (params.get('tab')) switchTab(params.get('tab'));
+    if (params.get('code')) document.getElementById('l-code').value = params.get('code').toUpperCase();
+
+    async function loadProvinces() {
+      const res = await fetch('/api/provinces-summary');
+      const data = await res.json();
+      const provs = data.provinces || [];
+      ['c-prov', 'r-prov', 'x-prov'].forEach(id => {
+        const sel = document.getElementById(id);
+        const cur = sel.value;
+        sel.innerHTML = '';
+        provs.forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.code;
+          opt.dataset.name = p.name;
+          opt.textContent = `${p.code} - ${p.name} (đang có ${p.total} mã)`;
+          sel.appendChild(opt);
+        });
+        if (cur) sel.value = cur;
+      });
+    }
+
+    function fillGps(targetId) {
+      if (!navigator.geolocation) return alert('Trình duyệt không hỗ trợ GPS');
+      navigator.geolocation.getCurrentPosition(
+        pos => { document.getElementById(targetId).value = `${pos.coords.latitude.toFixed(6)}, ${pos.coords.longitude.toFixed(6)}`; },
+        () => alert('Không lấy được GPS — vui lòng bật định vị hoặc nhập tay.')
+      );
+    }
+
+    document.getElementById('create-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pin = getPin();
+      const errEl = document.getElementById('c-err');
+      errEl.textContent = '';
+      if (!pin) { errEl.textContent = 'Vui lòng nhập Mã truy cập nội bộ C06 ở ô phía trên.'; return; }
+
+      const sel = document.getElementById('c-prov');
+      const provCode = sel.value;
+      const provName = sel.options[sel.selectedIndex]?.dataset?.name || '';
+      const count = Number(document.getElementById('c-count').value);
+      const btn = document.getElementById('btn-create');
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/c06/create-batch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            pin,
+            provinceCode: provCode,
+            provinceName: provName,
+            count,
+            assignedTo: document.getElementById('c-name').value.trim(),
+            assignedPhone: document.getElementById('c-phone').value.trim(),
+            commune: document.getElementById('c-commune').value.trim(),
+            address: document.getElementById('c-addr').value.trim()
+          })
+        });
+        const out = await res.json();
+        if (!res.ok) {
+          errEl.textContent = out.error || 'Có lỗi xảy ra';
+        } else {
+          const sCode = `${provCode}-${String(out.startNumber).padStart(3, '0')}`;
+          const eCode = `${provCode}-${String(out.endNumber).padStart(3, '0')}`;
+          document.getElementById('create-summary').textContent = `Đã tạo thành công ${out.created.length} mã nối tiếp: ${sCode} → ${eCode}`;
+          document.getElementById('create-pdf-link').href = out.pdfUrl;
+          document.getElementById('create-tpl-link').href = `/api/template.xlsx?province=${encodeURIComponent(provCode)}`;
+          document.getElementById('create-result').style.display = 'block';
+          await loadProvinces();
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function downloadRangePdf() {
+      const prov = document.getElementById('r-prov').value;
+      const s = document.getElementById('r-start').value;
+      const e = document.getElementById('r-end').value;
+      window.location.href = `/api/qr-pdf-range?province=${encodeURIComponent(prov)}&start=${s}&end=${e}`;
+    }
+
+    function downloadProvTemplate() {
+      const prov = document.getElementById('r-prov').value;
+      window.location.href = `/api/template.xlsx?province=${encodeURIComponent(prov)}`;
+    }
+
+    function downloadExcelTemplate() {
+      const prov = document.getElementById('x-prov').value;
+      window.location.href = `/api/template.xlsx?province=${encodeURIComponent(prov)}`;
+    }
+
+    document.getElementById('loc-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pin = getPin();
+      const msg = document.getElementById('l-msg');
+      if (!pin) { msg.className = 'msg-err'; msg.textContent = 'Vui lòng nhập Mã truy cập nội bộ C06 ở ô phía trên.'; return; }
+
+      const res = await fetch('/api/c06/report-location', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          pin,
+          code: document.getElementById('l-code').value.trim().toUpperCase(),
+          commune: document.getElementById('l-commune').value.trim(),
+          address: document.getElementById('l-addr').value.trim(),
+          gps: document.getElementById('l-gps').value.trim(),
+          assignedTo: document.getElementById('l-who').value.trim()
+        })
+      });
+      const out = await res.json();
+      if (!res.ok) {
+        msg.className = 'msg-err';
+        msg.textContent = out.error || 'Có lỗi xảy ra';
+      } else {
+        msg.className = 'msg-ok';
+        msg.textContent = `Đã cập nhật vị trí cho mã ${out.sign.code} thành công!`;
+      }
+    });
+
+    async function uploadXlsx() {
+      const pin = getPin();
+      const msg = document.getElementById('x-msg');
+      const fileInput = document.getElementById('x-file');
+      if (!pin) { msg.className = 'msg-err'; msg.textContent = 'Vui lòng nhập Mã truy cập nội bộ C06 ở ô phía trên.'; return; }
+      if (!fileInput.files || !fileInput.files[0]) { msg.className = 'msg-err'; msg.textContent = 'Vui lòng chọn file Excel trước.'; return; }
+
+      const file = fileInput.files[0];
+      const buf = await file.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      const fileBase64 = btoa(bin);
+
+      const res = await fetch('/api/c06/import-xlsx', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pin, fileBase64 })
+      });
+      const out = await res.json();
+      if (!res.ok) {
+        msg.className = 'msg-err';
+        msg.textContent = out.error || 'Có lỗi xảy ra';
+      } else {
+        msg.className = 'msg-ok';
+        msg.textContent = `Đã đọc ${out.parsed} dòng và cập nhật thành công ${out.updated} mã biển!`;
+      }
+    }
+
+    loadProvinces();
+  </script>
+</body>
+</html>
